@@ -15,9 +15,6 @@ class ContactReceived extends Mailable
 
     public $contactMessage;
 
-    /**
-     * Create a new message instance.
-     */
     public function __construct($contactMessage)
     {
         $this->contactMessage = $contactMessage;
