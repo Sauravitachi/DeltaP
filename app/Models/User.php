@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Constants\Permission as PermissionConstant;
-use App\Enums\PreferenceKey;
 use App\Contracts\UserDetailTextContract;
 use App\Contracts\WhatsappProfileContract;
 use App\Services\HelperService;
@@ -153,19 +152,6 @@ class User extends Authenticatable implements UserDetailTextContract
         $query->permission([PermissionConstant::SERVICE_MANAGEMENT, PermissionConstant::SERVICE_MANAGEMENT_SELF]);
     }
 
-    public static function scopeWhereSubAdmin(Builder $query): void
-    {
-        $query->permission([PermissionConstant::SUB_ADMIN_MANAGEMENT]);
-    }
-
-    public static function scopeUnderSubAdmin(Builder $query, int|User $subAdmin): void
-    {
-        $id = $subAdmin instanceof User ? $subAdmin->id : $subAdmin;
-        $query->whereHas('preferences', function (Builder $q) use ($id) {
-            $q->where('key', \App\Enums\PreferenceKey::SUB_ADMIN_ID)->where('value', $id);
-        });
-    }
-
     public function getRoleString(): ?string
     {
         $type = $this->userType();
@@ -306,11 +292,6 @@ class User extends Authenticatable implements UserDetailTextContract
     public function getPreferencesMapAttribute(): Collection
     {
         return $this->preferences->mapWithKeys(fn (UserPreference $item): array => [$item->key->value => $item->value]);
-    }
-
-    public function getSubAdminIdAttribute(): ?int
-    {
-        return (int) ($this->preferencesMap->get(PreferenceKey::SUB_ADMIN_ID->value) ?? 0) ?: null;
     }
 
     /**

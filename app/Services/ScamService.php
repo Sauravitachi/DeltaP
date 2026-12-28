@@ -114,7 +114,6 @@ class ScamService extends Service
             'salesStatusRecord',
             'draftingStatusRecord',
             'registrations.scamRegistrationAmount',
-            'subAdmin:id,name',
             'assigneeRecords:id,scam_id,assignee_id,assignee_type',
         ]);
 
@@ -157,13 +156,6 @@ class ScamService extends Service
             // all access
         } elseif ($user->can(Permission::SERVICE_MANAGEMENT_SELF)) {
             $query->where('service_assignee_id', $user->id);
-        }
-
-        // sub-admin permission check
-        if ($request->routeIs('admin.sub_admin')) {
-            if ($user->can(Permission::SUB_ADMIN_MANAGEMENT->value)) {
-                $query->where('sub_admin_id', $user->id);
-            }
         }
 
         if ($userRole && ! $user->isFreezeForceReleased()) {
@@ -271,22 +263,6 @@ class ScamService extends Service
                     }
                 }
             }
-            
-            if ($scam->isDirty("sub_admin_id")) {
-                $assigneeId = $scam->getAttribute("sub_admin_id");
-                if ($assigneeId) {
-                    $assginee = User::find($assigneeId, ['name', 'username']);
-                    $scam->logActivity(
-                        "Assigned to sub admin member : {$assginee->name_with_username}",
-                        ScamActivityEvent::UPDATED
-                    );
-                } else {
-                    $scam->logActivity(
-                        "Removed sub admin assignee",
-                        ScamActivityEvent::UPDATED
-                    );
-                }
-            }
         }
 
     }
@@ -311,22 +287,13 @@ class ScamService extends Service
             $user = $request->user();
             $data = $request->validated();
 
-            $type = $data['type']; // sales, drafting, service, sub_admin
+            $type = $data['type']; // sales, drafting, service
             $assigneeId = $data['assignee_id'];
             $enquiryId = $data['enquiry_id'] ?? null;
 
-            // when assigning users we previously required a matching
-            // "*_MANAGEMENT" permission. the frontend only enables the
-            // sub-admin dropdown for sales managers, however sub-admins
-            // also need to be able to assign themselves or others. keep
-            // the original check but also allow sales managers when the
-            // type is sub_admin so the UI and backend are in sync.
             $permission = constant(Permission::class . '::' . strtoupper($type) . '_MANAGEMENT');  // XYZ_MANAGEMENT
 
             $canAssign = $user->can($permission->value);
-            if (! $canAssign && $type === 'sub_admin') {
-                $canAssign = $user->can(Permission::SALES_MANAGEMENT->value);
-            }
 
             if ($canAssign && $type === 'sales' && $assigneeId && ! $user->hasAnyRole(['Super Admin', 'Admin'])) {
                 $isPreviousAssignee = $scam->assigneeRecords()
@@ -340,25 +307,15 @@ class ScamService extends Service
             }
 
             if ($canAssign) {
-                $column = $type === 'sub_admin' ? 'sub_admin_id' : "{$type}_assignee_id";
+                $column = "{$type}_assignee_id";
 
                 $scam->fill([
                     $column => $assigneeId,
                 ]);
 
-                if ($type === 'sub_admin' && $assigneeId) {
+                if ($scam->isDirty($column)) {
 
-                    // $scam->fill([
-                    //     'sales_assignee_id' => null,
-                    //     'sales_status_id' => null,
-                    // ]);
-                }
-
-                if ($scam->isDirty($column) || ($type === 'sub_admin' && $assigneeId && ($scam->isDirty('sales_assignee_id') || $scam->isDirty('sales_status_id')))) {
-
-                    if ($scam->isDirty($column)) {
-                        $scam->{"{$type}_assigned_at"} = now();
-                    }
+                    $scam->{"{$type}_assigned_at"} = now();
 
                     $this->logScamActivityBeforeUpdate($scam);
 
@@ -423,7 +380,7 @@ class ScamService extends Service
 
     public function validateAssigneeId(int $assigneeId, string $type): bool
     {
-        if (! in_array($type, ['sales', 'drafting', 'service', 'sub_admin'])) {
+        if (! in_array($type, ['sales', 'drafting', 'service'])) {
             throw new \InvalidArgumentException('Invalid Assignee type provided!');
         }
 
@@ -440,9 +397,6 @@ class ScamService extends Service
             'service' => [
                 Permission::SERVICE_MANAGEMENT->value,
                 Permission::SERVICE_MANAGEMENT_SELF->value,
-            ],
-            'sub_admin' => [
-                Permission::SUB_ADMIN_MANAGEMENT->value,
             ],
             default => [],
         };
@@ -632,12 +586,6 @@ class ScamService extends Service
             }
         }
 
-        if ($scam->isDirty('sub_admin_id')) {
-            if ($scam->sub_admin_id) {
-                $scam->sub_admin_assigned_at = now();
-            }
-        }
-
         if ($save) {
             $scam->saveQuietly();
         }
@@ -679,10 +627,6 @@ class ScamService extends Service
 
         if ($scam->isDirty('service_assignee_id') || ($unassignStatus && $unassignStatus->type === ScamAssigneeType::SERVICE)) {
             ScamAssigneeRecord::logRecord(scam: $scam, type: ScamAssigneeType::SERVICE, causer: $authId, unassignStatus: $unassignStatus);
-        }
-
-        if ($scam->isDirty('sub_admin_id') || ($unassignStatus && $unassignStatus->type === ScamAssigneeType::SUB_ADMIN)) {
-            ScamAssigneeRecord::logRecord(scam: $scam, type: ScamAssigneeType::SUB_ADMIN, causer: $authId, unassignStatus: $unassignStatus);
         }
 
         if ($save) {

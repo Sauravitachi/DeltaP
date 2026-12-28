@@ -10,7 +10,7 @@ enum PreferenceKey: string
 
     case THEME = 'theme';
     case MENU_LAYOUT = 'menu_layout';
-    case SUB_ADMIN_ID = 'sub_admin_id';
+    case SUB_ADMIN_ID = 'sub_admin_id'; // feature removed; kept so old preferences still load
 
     public function label(): string
     {

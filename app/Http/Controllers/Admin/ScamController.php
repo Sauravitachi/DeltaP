@@ -75,16 +75,15 @@ class ScamController extends \App\Foundation\Controller
     {
         return [
             permit(Permission::SCAM_LIST, only: ['index']),
-            permit([Permission::SCAM_LIST, Permission::SUB_ADMIN_MANAGEMENT], only: ['show']),
+            permit(Permission::SCAM_LIST, only: ['show']),
             permit(Permission::SCAM_CREATE, only: ['create', 'store']),
             permit(Permission::SCAM_UPDATE, only: ['edit', 'update']),
             permit(Permission::SCAM_DELETE, only: ['destroy']),
-            // Assignment used by sales/drafting/service managers and (now) sub‑admin managers
+            // Assignment used by sales/drafting/service managers
             permit([
                 Permission::SALES_MANAGEMENT,
                 Permission::DRAFTING_MANAGEMENT,
                 Permission::SERVICE_MANAGEMENT,
-                Permission::SUB_ADMIN_MANAGEMENT,          // added so sub‑admins can hit the endpoint as well
             ], only: ['assignUser', 'bulkAssignUsers']),
             permit([Permission::SALES_MANAGEMENT, Permission::SALES_MANAGEMENT_SELF, Permission::DRAFTING_MANAGEMENT, Permission::DRAFTING_MANAGEMENT_SELF], only: ['changeStatus']),
             permit([Permission::SCAM_SALES_STATUS_REVIEW_UPDATE, Permission::SCAM_DRAFTING_STATUS_REVIEW_UPDATE], only: ['changeScamStatusReview']),
@@ -139,78 +138,11 @@ class ScamController extends \App\Foundation\Controller
 
         $reminderScams = $this->service->statusReminderScams(Auth::user());
 
-        $subAdminUsers = User::role('Sub Admin')->orderBy('name')->get(['id', 'name', 'status']);
-
         return view('admin.scams.index', compact(
             'salesUsers',
             'scamStatuses',
             'draftingUsers',
             'serviceUsers',
-            'firstDraftingStatus',
-            'scamTypes',
-            'scamSources',
-            'hasFrozenStatus',
-            'reminderScams',
-            'subAdminUsers',
-            'states'
-        ));
-    }
-
-    public function subAdmin(Request $request, CustomerEnquiryService $customerEnquiryService): JsonResponse|View
-    {
-        if ($request->ajax()) {
-            return $this->service->dataTable($request)->toJson();
-        }
-
-        $user = $request->user();
-        $userRole = $user->getRoleString();
-
-        $hasFrozenEnquiries = $userRole && $customerEnquiryService->hasFrozenEnquiries($user, $userRole);
-
-        if ($hasFrozenEnquiries) {
-            return view('admin.scams.access-block');
-        }
-
-        $salesUsersQuery = User::query()
-            ->with('lastActivity', function ($q) {
-                $q->select('id', 'activity_log.causer_id', 'activity_log.causer_type', 'created_at');
-            })->whereSales()->orderBy('name');
-
-        if ($user->can(Permission::SUB_ADMIN_MANAGEMENT->value)) {
-            $salesUsersQuery->underSubAdmin($user);
-        }
-
-        $salesUsers = $salesUsersQuery->get(['id', 'name', 'status'])->append('has_today_activity');
-
-        $draftingUsers = User::whereDrafting()->orderBy('name')->get(['id', 'name', 'status']);
-        $serviceUsers = User::whereService()->orderBy('name')->get(['id', 'name', 'status']);
-        $subAdminUsers = User::whereSubAdmin()->orderBy('name')->get(['id', 'name', 'status']);
-        $scamStatuses = ScamStatus::withExists('statusUpdateFields')
-            ->with(['previousStatuses', 'nextStatuses'])->orderBy('title')->get();
-        $scamTypes = ScamType::orderBy('title')->get(['id', 'title']);
-        $states = State::where('is_active', true)->orderBy('name')->get(['id', 'name']);
-        $firstDraftingStatus = $scamStatuses->where('type', ScamStatusType::DRAFTING)->sortBy('index')->first();
-        $scamSources = ScamSource::all(['id', 'title']);
-
-        $hasFrozenStatus = $userRole &&
-            (
-                ScamStatus::where('is_freezable', true)->exists() ||
-                setting("freeze_{$userRole}_null_threshold", null) !== null
-            ) &&
-            $this->service->hasFrozenStatus($user, $userRole);
-
-        $this->activityLogService->visited('sub-admin scams list');
-
-        ScamFilter::setData();
-
-        $reminderScams = $this->service->statusReminderScams(Auth::user());
-
-        return view('admin.scams.sub_admin', compact(
-            'salesUsers',
-            'scamStatuses',
-            'draftingUsers',
-            'serviceUsers',
-            'subAdminUsers',
             'firstDraftingStatus',
             'scamTypes',
             'scamSources',

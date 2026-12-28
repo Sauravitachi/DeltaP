@@ -481,7 +481,6 @@ class ScamLeadService extends Service
             'scams' => fn (HasMany $q): HasMany => $q->with([
                 'salesAssignee:id',
                 'draftingAssignee:id',
-                'subAdmin:id',
                 'salesStatus:id,customer_enquiry_notify_role_id,bypass_enquiry',
                 'draftingStatus:id,customer_enquiry_notify_role_id,bypass_enquiry',
             ])->where('is_duplicate', false)->latest()->limit(1),
@@ -503,8 +502,6 @@ class ScamLeadService extends Service
             if (! $latestScam->salesStatus?->bypass_enquiry) {
                 $notifyTo->push($latestScam->salesAssignee);
             }
-        } elseif ($latestScam->subAdmin) {
-            $notifyTo->push($latestScam->subAdmin);
         }
 
         if ($notifyTo->isNotEmpty()) {

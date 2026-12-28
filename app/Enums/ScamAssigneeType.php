@@ -11,7 +11,17 @@ enum ScamAssigneeType: string
     case SALES = 'sales';
     case DRAFTING = 'drafting';
     case SERVICE = 'service';
-    case SUB_ADMIN = 'sub_admin';
+    case SUB_ADMIN = 'sub_admin'; // feature removed; kept so old assignee records still load
+
+    /**
+     * Types a case can be assigned to today.
+     *
+     * @return array<int, string>
+     */
+    public static function assignable(): array
+    {
+        return [self::SALES->value, self::DRAFTING->value, self::SERVICE->value];
+    }
 
     public function label(): string
     {

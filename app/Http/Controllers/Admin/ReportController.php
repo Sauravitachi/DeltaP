@@ -53,7 +53,7 @@ class ReportController extends \App\Foundation\Controller
         $query = \App\Models\User::query();
 
         // 1. Define administrative roles that can see everyone
-        $adminRoles = ['Admin', 'Super Admin', 'Manager', 'Sub Admin', 'Product Head', 'MIS', 'Auditor', 'Tech Team'];
+        $adminRoles = ['Admin', 'Super Admin', 'Manager', 'Product Head', 'MIS', 'Auditor', 'Tech Team'];
         
         // 2. Define restricted roles (Sales, Drafting, Service) who should only see their own reports
         $restrictedRoles = ['Sales Executive', 'Drafting Executive', 'Service Executive', 'Team Leader - TL'];

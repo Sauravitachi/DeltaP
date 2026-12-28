@@ -45,12 +45,7 @@
     $pms->service_access = $pms->service_management || $pms->service_management_self;
     $pms->show_scam_source = $user->can(Permission::SHOW_SCAM_SOURCE);
 
-    // sub-admin permissions (indexed on this view so we can disable the
-    // dropdown exactly when the backend will reject the change)
-    $pms->sub_admin_management = $user->can(Permission::SUB_ADMIN_MANAGEMENT);
-    $pms->sub_admin_access = $pms->sub_admin_management;
-
-    $pms->any_full_management = $pms->sales_management || $pms->drafting_management || $pms->service_management || $pms->sub_admin_management;
+    $pms->any_full_management = $pms->sales_management || $pms->drafting_management || $pms->service_management;
 
     $pms->bulkSelectedRequired = $pms->any_full_management;
 
@@ -216,10 +211,6 @@
                             'permit' => $pms->sales_access || $pms->service_access || $pms->drafting_access,
                         ],
                         [
-                            'title' => 'Team Lead',
-                            'permit' => $pms->sales_management || $pms->service_access || $pms->sub_admin_management,
-                        ],
-                        [
                             'title' => 'Delivery Lead',
                             'permit' => $pms->sales_access || $pms->drafting_management || $pms->service_access,
                         ],
@@ -264,7 +255,6 @@
                 'scamStatuses' => $scamStatuses,
                 'draftingUsers' => $draftingUsers,
                 'serviceUsers' => $serviceUsers,
-                'subAdminUsers' => $subAdminUsers,
             ])
         @endif
         
@@ -313,9 +303,8 @@
             firstDraftingStatus,
             SCAM_STATUS_SALES,
             SCAM_STATUS_DRAFTING,
-            subAdminUsers,
             states
-        ] = @js([$salesUsers, $draftingUsers, $serviceUsers, $scamStatuses, $firstDraftingStatus, \App\Enums\ScamStatusType::SALES, \App\Enums\ScamStatusType::DRAFTING, $subAdminUsers, $states]);
+        ] = @js([$salesUsers, $draftingUsers, $serviceUsers, $scamStatuses, $firstDraftingStatus, \App\Enums\ScamStatusType::SALES, \App\Enums\ScamStatusType::DRAFTING, $states]);
 
         const pms = @js($pms);
 
@@ -464,15 +453,6 @@
                 });
                 return `<select class="form-select table-td-select data-select state-select select2" data-state="${stateId}" data-scam-id="${scamId}"><option value>Select State</option>${options}</select>`;
             },
-            getSubAdminSelect: function(userId, scamId) {
-                let options = '';
-                subAdminUsers.forEach(function(user) {
-                    const disableOption = !user.status;
-                    options +=
-                        `<option value="${user.id}" ${userId && userId == user.id ? 'selected' : ''} ${disableOption ? 'disabled' : ''}>${user.name}</option>`;
-                });
-                return `<select class="form-select table-td-select data-select sub-admin-select select2" data-sub-admin="${userId}" data-scam-id="${scamId}" ${!(pms.sales_management || pms.sub_admin_management) ? 'disabled' : ''}><option value>Select Sub Admin</option>${options}</select>`;
-            },
 
         };
 
@@ -521,7 +501,7 @@
                     }
                 },
                 order: [
-                    [@js($scamTableView->getOrderColumnId($user, false)), 'desc'] // created_at
+                    [@js($scamTableView->getOrderColumnId($user)), 'desc'] // created_at
                 ],
                 oLanguage: {
                     sLengthMenu: "_MENU_ entries per page",
@@ -705,17 +685,6 @@
                                 }
                             }
                         },
-                    @endif
-                    @if ($pms->sales_management || $pms->service_access || $pms->sub_admin_management)
-                    {
-                        data: 'sub_admin_id',
-                        name: 'sub_admin_id',
-                        searchable: false,
-                        orderable: false,
-                        render: function(data, type, row, meta) {
-                            return Action.getSubAdminSelect(data, row.id);
-                        }
-                    },
                     @endif
                     @if ($pms->sales_access || $pms->drafting_access || $pms->service_access)
                         @if ($pms->sales_access || $pms->drafting_management || $pms->service_access)
@@ -1079,17 +1048,6 @@
                         $selectElement: $(this),
                         type: 'drafting',
                         originalStatusId: $(this).data('drafting-status')
-                    });
-                });
-            @endif
-
-            @if ($pms->drafting_access || $pms->service_access)
-                // Sub-Admin Assignee Select
-                $('#scams-table').on('change', '.sub-admin-select', function() {
-                    assigneeSelectHandler({
-                        $selectElement: $(this),
-                        type: 'sub_admin',
-                        originalAssigneeId: $(this).data('sub-admin')
                     });
                 });
             @endif

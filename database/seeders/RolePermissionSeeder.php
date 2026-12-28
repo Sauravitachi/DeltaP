@@ -78,7 +78,6 @@ class RolePermissionSeeder extends Seeder
         $roles = [
             'Super Admin',
             'Admin',
-            'Sub Admin',
             'Manager',
             'Sales Executive',
             'Drafting Executive',
@@ -118,14 +117,6 @@ class RolePermissionSeeder extends Seeder
             'assign_scams',
             'view_reports',
             'manage_roles',
-        ]);
-
-        // Sub Admin
-        Role::findByName('Sub Admin')->syncPermissions([
-            'view_users',
-            'create_users',
-            'view_scams',
-            'assign_scams',
         ]);
 
         // Manager

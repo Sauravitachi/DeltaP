@@ -17,7 +17,7 @@ class AssignUserToScamRequest extends \App\Foundation\FormRequest
     public function rules(Request $request, ScamService $scamService): array
     {
         return [
-            'type' => ['required', 'string', Rule::in(ScamAssigneeType::array())],
+            'type' => ['required', 'string', Rule::in(ScamAssigneeType::assignable())],
             'assignee_id' => ['nullable', 'integer', 'gt:0', $this->validateAssigneeRule($this->input('type'))],
             'enquiry_id' => ['nullable', 'integer', 'gt:0', 'exists:customer_enquiries,id'],
         ];

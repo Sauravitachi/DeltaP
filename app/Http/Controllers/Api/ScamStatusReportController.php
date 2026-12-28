@@ -54,7 +54,7 @@ class ScamStatusReportController extends Controller
 
             // 1. Restriction check: Sales and Drafting Executives only see their own transitions
             $user = auth()->user();
-            if ($user && !$user->hasAnyRole(['Admin', 'Super Admin', 'Manager', 'Sub Admin', 'Product Head', 'MIS', 'Auditor', 'Tech Team'])) {
+            if ($user && !$user->hasAnyRole(['Admin', 'Super Admin', 'Manager', 'Product Head', 'MIS', 'Auditor', 'Tech Team'])) {
                 $causerIdFilter = $user->id;
             }
 

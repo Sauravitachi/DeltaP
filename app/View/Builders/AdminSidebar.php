@@ -70,12 +70,7 @@ class AdminSidebar extends Sidebar
                 $this->addSubmenu(title: 'Sales Leads', url: route('admin.scam-leads.index'));
                 // $this->addSubmenu(title: 'Chat Sessions', url: route('admin.chat-sessions.index'));
             }
-            // if ($this->user->hasPermissionTo(Permission::SCAM_LEAD_LIST->value)) {
-            //     $this->addSubmenu(title: 'Lawyer Leads', url: route('admin.lawyer.index'));
-            // }
-            if ($this->user->hasPermissionTo(Permission::SCAM_LEAD_LIST->value)) {
-                $this->addSubmenu(title: 'VLTrading Leads', url: route('admin.vltrading.index'));
-            }
+                     
 
         if ($this->user->hasPermissionTo(Permission::CUSTOMER_ENQUIRY_LIST->value)) {
 
@@ -232,29 +227,6 @@ class AdminSidebar extends Sidebar
 
             if ($this->user->can(Permission::LARAVEL_INFO->value)) {
                 $this->addSubmenu(title: 'Laravel Info', url: route('admin.server.laravel-info'));
-            }
-        }
-
-        {
-            $this->add(name: 'sub_admin', title: 'Sub Admin', icon: 'ti ti-user', url: null);
-
-            if ($this->user->can(Permission::SUB_ADMIN_MANAGEMENT->value)) {
-                $this->addSubmenu(title: 'Sub Admin', url: route('admin.sub_admin'));
-            }
-        }
-        {
-            $this->add(name: 'blog', title: 'Blog', icon: 'ti ti-news', url: null);
-
-            if ($this->user->can(Permission::BLOG_LIST->value)) {
-                $this->addSubmenu(title: 'Blog', url: route('admin.blog.index'));
-            }
-        }
-
-        {
-            $this->add(name: 'ui_data', title: 'UI Data', icon: 'ti ti-layout-sidebar', url: null);
-
-            if ($this->user->can(Permission::APP_UI_DATA_LIST->value)) {
-                $this->addSubmenu(title: 'App UI Data', url: route('admin.app-ui-data.index'));
             }
         }
 

@@ -61,8 +61,6 @@ class Scam extends Model
         'is_duplicate',
         'scam_source_id',
         'remark',
-        'sub_admin_id',
-        'sub_admin_assigned_at',
         'created_at',
     ];
 
@@ -76,7 +74,6 @@ class Scam extends Model
         'sales_assigned_at' => 'datetime',
         'drafting_assigned_at' => 'datetime',
         'service_assigned_at' => 'datetime',
-        'sub_admin_assigned_at' => 'datetime',
         'recycled_at' => 'datetime',
         'is_duplicate' => 'boolean',
     ];
@@ -214,8 +211,7 @@ class Scam extends Model
     {
         return $this->sales_assignee_id == $user->id ||
             $this->drafting_assignee_id == $user->id ||
-            $this->service_assignee_id == $user->id ||
-            $this->sub_admin_id == $user->id;
+            $this->service_assignee_id == $user->id;
     }
 
     public function logActivity(string $description, ScamActivityEvent $event, ?Carbon $notifyAt = null): ScamActivity
@@ -300,14 +296,6 @@ class Scam extends Model
     public function serviceAssignee(): BelongsTo
     {
         return $this->belongsTo(User::class, 'service_assignee_id');
-    }
-
-    /**
-     * Get the user who is the sub-admin assigned to the scam.
-     */
-    public function subAdmin(): BelongsTo
-    {
-        return $this->belongsTo(User::class, 'sub_admin_id');
     }
 
     /**

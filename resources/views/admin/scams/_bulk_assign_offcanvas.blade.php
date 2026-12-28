@@ -43,11 +43,6 @@
                 </div>
             </div>
             <div class="row mb-3">
-                <div class="col-lg-6">
-                    <x-admin.select name='sub_admin_id' id="sub_admin_bulk_select" label='Sub Admin' class="select2" placeholder="Same as current 🟢" />
-                </div>
-            </div>
-            <div class="row mb-3">
                 <div class="col-12">
                     <h3>
                         Source Details
@@ -160,8 +155,7 @@
 
             const assigneeConfigs = [
                 { selector: '#sales_assignee_bulk_select', users: salesUsers, role: 'sales' },
-                { selector: '#drafting_assignee_bulk_select', users: draftingUsers, role: 'drafting' },
-                { selector: '#sub_admin_bulk_select', users: subAdminUsers, role: 'sub_admin' }
+                { selector: '#drafting_assignee_bulk_select', users: draftingUsers, role: 'drafting' }
             ];
 
             assigneeConfigs.forEach(({ selector, users, role }) => {

@@ -24,7 +24,7 @@ class BulkAssignUsers
             $user = $request->user();
             $data = $request->validated();
 
-            $types = ['sales', 'drafting', 'service', 'sub_admin'];
+            $types = ['sales', 'drafting', 'service'];
 
             $update = [];
 
@@ -35,16 +35,8 @@ class BulkAssignUsers
                 $permissionConst = strtoupper($type) . '_MANAGEMENT';
                 $permission = constant(Permission::class . '::' . $permissionConst);
 
-                // same reasoning as in ScamService: sales managers should
-                // be able to bulk-assign sub-admins even if they lack the
-                // SUB_ADMIN_MANAGEMENT permission.
-                $canAssign = $user->can($permission->value);
-                if (! $canAssign && $type === 'sub_admin') {
-                    $canAssign = $user->can(Permission::SALES_MANAGEMENT->value);
-                }
-
-                if ($canAssign) {
-                    $column = $type === 'sub_admin' ? 'sub_admin_id' : "{$type}_assignee_id";
+                if ($user->can($permission->value)) {
+                    $column = "{$type}_assignee_id";
 
                     if (($data[$column] ?? null) !== null) {
                         $update[$column] = ($data[$column] == 0) ? null : $data[$column];
@@ -72,12 +64,6 @@ class BulkAssignUsers
                     }
                     if ($scam->draftingStatus?->is_lock && $user->cannot(Permission::UPDATE_LOCKED_DRAFTING_STATUS)) {
                         unset($scamUpdate['drafting_status_id']);
-                    }
-
-                    if (array_key_exists('sub_admin_id', $scamUpdate) && $scamUpdate['sub_admin_id'] !== null) {
-
-                        $scamUpdate['sales_assignee_id'] = null;
-                        $scamUpdate['sales_status_id'] = null;
                     }
 
                     $scam->fill($scamUpdate);

@@ -66,8 +66,6 @@ Bc::resource(name: 'vltrading', pluralTitle: 'VLTrading Leads', singularTitle: '
 Bc::resource(name: 'escalations', pluralTitle: 'Escalations', singularTitle: 'Escalation');
 Bc::resource(name: 'notifications', pluralTitle: 'Notifications', singularTitle: 'Notification');
 Bc::resource(name: 'user-activities', pluralTitle: 'User Activities', singularTitle: 'User Activity');
-Bc::resource(name: 'blog', pluralTitle: 'Blogs', singularTitle: 'Blog');
-Bc::resource(name: 'app-ui-data', pluralTitle: 'App UI Datas', singularTitle: 'App UI Data');
 Bc::resource(name: 'states', pluralTitle: 'States', singularTitle: 'State');
 Bc::resource(name: 'lawyers', pluralTitle: 'Lawyers', singularTitle: 'Lawyer');
 Bc::resource(name: 'specializations', pluralTitle: 'Specializations', singularTitle: 'Specialization');
@@ -106,11 +104,6 @@ BC::for('admin.scam-statuses.transition', function (BreadcrumbTrail $trail): voi
 BC::for('admin.server.laravel-info', function (BreadcrumbTrail $trail): void {
     $trail->parent('admin.dashboard');
     $trail->push('Server')->push('Laravel Info');
-});
-
-BC::for('admin.sub_admin', function (BreadcrumbTrail $trail): void {
-    $trail->parent('admin.dashboard');
-    $trail->push('Sub Admin', route('admin.sub_admin'));
 });
 
 Bc::for('admin.chat-sessions.index', function (BreadcrumbTrail $trail): void {

@@ -174,8 +174,6 @@ enum Permission: string
     case DASHBOARD_CUSTOMERS_BY_REGION_CHART = 'dashboard:customers_by_region_chart';
     case DASHBOARD_SCAMS_BY_SOURCE_CHART = 'dashboard:scams_by_source_chart';
     case DASHBOARD_RECENT_SCAMS = 'dashboard:recent_scams';
-    case SUB_ADMIN_MANAGEMENT = 'sub_admin_management';
-    case SUB_ADMIN_FILTER = 'sub_admin_filter';
 
     // Logs
 
@@ -186,18 +184,6 @@ enum Permission: string
     case STATE_CREATE = 'state:create';
     case STATE_UPDATE = 'state:update';
     case STATE_DELETE = 'state:delete';
-
-    // Blog
-    case BLOG_LIST = 'blog:list';
-    case BLOG_CREATE = 'blog:create';
-    case BLOG_UPDATE = 'blog:update';
-    case BLOG_DELETE = 'blog:delete';
-
-    // App UI Data
-    case APP_UI_DATA_LIST = 'app_ui_data:list';
-    case APP_UI_DATA_CREATE = 'app_ui_data:create';
-    case APP_UI_DATA_UPDATE = 'app_ui_data:update';
-    case APP_UI_DATA_DELETE = 'app_ui_data:delete';
 
     // Lawyer Management
     case LAWYER_LIST = 'lawyer:list';

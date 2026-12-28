@@ -51,12 +51,6 @@ class UserService extends Service
 
         $table->addColumn('is_logged_in', fn (User $user) => $user->isLoggedIn());
 
-        $table->addColumn('sub_admin_id', fn (User $user) => $user->subAdminId);
-        $table->addColumn('sub_admin_name', function (User $user) {
-            $subAdminId = $user->subAdminId;
-            if (!$subAdminId) return null;
-            return User::find($subAdminId)?->name;
-        });
         $table->addColumn('user_type', fn (User $user) => $user->userType());
 
         $table->editColumn('created_at', fn (User $user) => format_date($user->created_at));
