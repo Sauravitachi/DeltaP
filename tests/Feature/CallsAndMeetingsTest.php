@@ -258,3 +258,29 @@ test('a late guest is offered a running meeting only while someone is in it', fu
     $this->actingAs($this->asha)->delete(route('admin.meetings.destroy', $meeting));
     $this->actingAs($this->meera)->getJson(route('admin.calls.incoming'))->assertJsonPath('meeting', null);
 });
+
+test('deleting a user keeps their calls and shows their name', function () {
+    startCall($this, $this->asha, $this->ravi, 'voice')->assertOk();
+    $call = Call::sole();
+    syncCall($this, $this->ravi, $call, 'r1')->assertOk();
+
+    app(App\Services\UserService::class)->delete($this->asha);
+
+    $call = Call::with(['host', 'participants.user'])->sole();
+    expect($call->host_id)->toBeNull()
+        ->and($call->host->name)->toBe('Asha')
+        ->and($call->participants->map(fn ($p) => $p->user->name)->sort()->values()->all())->toBe(['Asha', 'Ravi']);
+
+    // The other person is not left waiting in the call
+    syncCall($this, $this->ravi, $call, 'r1')->assertOk()->assertJsonPath('status', 'ended');
+});
+
+test('deleting a host cancels their upcoming meeting, tells guests and keeps it in the list', function () {
+    $this->actingAs($this->asha)->post(route('admin.meetings.store'), meetingData([$this->ravi]))->assertRedirect();
+
+    app(App\Services\UserService::class)->delete($this->asha);
+
+    expect(Call::sole()->status)->toBe('cancelled')
+        ->and($this->ravi->notifications()->where('type', MeetingNotification::class)->count())->toBe(2);
+    $this->actingAs($this->ravi)->get(route('admin.meetings.index'))->assertOk()->assertSee('arranged by')->assertSee('Asha');
+});

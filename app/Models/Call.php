@@ -44,7 +44,8 @@ class Call extends Model
 
     public function host(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'host_id');
+        return $this->belongsTo(User::class, 'host_id')
+            ->withDefault(fn (User $user, Call $call) => $user->forceFill(['name' => $call->host_name ?? 'Deleted user']));
     }
 
     public function participants(): HasMany

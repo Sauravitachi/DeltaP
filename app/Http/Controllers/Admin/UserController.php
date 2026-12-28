@@ -194,6 +194,8 @@ class UserController extends \App\Foundation\Controller implements HasMiddleware
     {
         $request->validate(['status' => 'required|boolean']);
 
+        // Cleared even if the user is already off, so switching off overnight also lasts past the morning job
+        $user->auto_deactivated_at = null;
         $user->update(['status' => (bool) $request->input('status', 1)]);
 
         $this->activityLogService->updated('user status', $user);

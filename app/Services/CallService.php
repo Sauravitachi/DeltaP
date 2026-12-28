@@ -251,6 +251,20 @@ class CallService extends Service
         $this->finish($meeting, 'ended', 'active');
     }
 
+    /**
+     * Before an account is deleted: cancels the meetings only that person could cancel,
+     * and writes their name on their calls, which stay in the history.
+     */
+    public function keepHistoryOf(User $user): void
+    {
+        Call::where('kind', 'meeting')->where('status', 'scheduled')->where('host_id', $user->id)->get()
+            ->reject(fn (Call $meeting) => $meeting->isOver())
+            ->each(fn (Call $meeting) => $this->closeMeeting($meeting));
+
+        Call::where('host_id', $user->id)->update(['host_name' => $user->name]);
+        CallParticipant::where('user_id', $user->id)->update(['user_name' => $user->name]);
+    }
+
     protected function expireRinging(): void
     {
         $calls = Call::where('status', 'ringing')

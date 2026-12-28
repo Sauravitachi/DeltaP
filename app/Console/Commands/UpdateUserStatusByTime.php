@@ -44,7 +44,10 @@ class UpdateUserStatusByTime extends Command
             $q->where('name', $superAdminRole);
         });
 
-        $count = $usersToUpdateQuery->update(['status' => $statusValue]);
+        // Switch back on only the users this job switched off, never those switched off by a person
+        $count = $isActive
+            ? $usersToUpdateQuery->whereNotNull('auto_deactivated_at')->update(['status' => $statusValue, 'auto_deactivated_at' => null])
+            : $usersToUpdateQuery->where('status', 1)->update(['status' => $statusValue, 'auto_deactivated_at' => now()]);
 
         $this->info("Successfully updated {$count} users to {$statusInput}.");
 

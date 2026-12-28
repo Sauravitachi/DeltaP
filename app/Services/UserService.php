@@ -9,6 +9,7 @@ use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Laravolt\Avatar\Facade as Avatar;
 use Yajra\DataTables\EloquentDataTable;
@@ -123,7 +124,11 @@ class UserService extends Service
 
     public function delete(User $user): ?bool
     {
-        return $user->delete();
+        return DB::transaction(function () use ($user) {
+            CallService::getInstance()->keepHistoryOf($user);
+
+            return $user->delete();
+        });
     }
 
     public function syncUserAvatars(): void

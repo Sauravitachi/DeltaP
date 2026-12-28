@@ -81,6 +81,7 @@ class User extends Authenticatable implements UserDetailTextContract
             'last_pinged_at' => 'datetime',
             'freeze_disabled_until' => 'datetime',
             'login_at' => 'datetime',
+            'auto_deactivated_at' => 'datetime',
         ];
     }
 
@@ -107,6 +108,11 @@ class User extends Authenticatable implements UserDetailTextContract
 
             if ($user->isDirty('country_code') && $user->country_code) {
                 $user->dial_code = CountryLoader::country($user->country_code)?->getCallingCode();
+            }
+
+            // A person changed the status, so the morning job must leave it alone
+            if ($user->isDirty('status')) {
+                $user->auto_deactivated_at = null;
             }
 
         });
