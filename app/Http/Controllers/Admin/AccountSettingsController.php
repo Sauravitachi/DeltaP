@@ -46,7 +46,7 @@ class AccountSettingsController extends \App\Foundation\Controller
         // Handle avatar deletion if requested
         if ($request->boolean('delete_avatar')) {
             if ($user->avatar) {
-                Storage::delete($user->avatar);
+                Storage::disk('public')->delete($user->avatar);
             }
             $user->avatar = $this->userService->createAvatar($user);
         }
@@ -54,7 +54,7 @@ class AccountSettingsController extends \App\Foundation\Controller
         // Handle uploading new profile picture
         if ($request->hasFile('profile_picture')) {
             if ($user->avatar) {
-                Storage::delete($user->avatar);
+                Storage::disk('public')->delete($user->avatar);
             }
             
             $file = $request->file('profile_picture');

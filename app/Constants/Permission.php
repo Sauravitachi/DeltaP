@@ -196,4 +196,11 @@ enum Permission: string
     case SPECIALIZATION_CREATE = 'specialization:create';
     case SPECIALIZATION_UPDATE = 'specialization:update';
     case SPECIALIZATION_DELETE = 'specialization:delete';
+
+    // HRMS
+    case COMPANY_MANAGE = 'company:manage';
+    case HR_SETUP_MANAGE = 'hr_setup:manage';
+    case HR_EMPLOYEE_MANAGE = 'hr_employee:manage';
+    case HR_ATTENDANCE_MANAGE = 'hr_attendance:manage';
+    case HR_LEAVE_MANAGE = 'hr_leave:manage';
 }

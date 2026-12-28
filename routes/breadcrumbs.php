@@ -39,6 +39,12 @@ Bc::for('admin.dashboard', function (BreadcrumbTrail $trail) {
     $trail->push('Dashboard', route('admin.home'));
 });
 
+Bc::for('admin.hr', function (BreadcrumbTrail $trail, string $title) {
+    $trail->parent('admin.dashboard');
+    $trail->push('HRMS', route('admin.hr.my.index'));
+    $trail->push($title);
+});
+
 Bc::for('admin.profile.index', function (BreadcrumbTrail $trail) {
     $trail->parent('admin.dashboard');
     $trail->push('Profile');

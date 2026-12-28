@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\EscalationChatController;
 use App\Http\Controllers\Admin\EscalationController;
 use App\Http\Controllers\Admin\FileUploadController;
 use App\Http\Controllers\Admin\HomeController;
+use App\Http\Controllers\Admin\Hr;
 use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Admin\OfficeController;
 use App\Http\Controllers\Admin\PermissionController;
@@ -38,6 +39,7 @@ use App\Http\Controllers\Admin\UserActivityController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\WhatsappMessageLogController;
 use App\Http\Middleware\AdminAccessMiddleware;
+use App\Http\Middleware\EnsureHrCompany;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Route;
 use Spatie\Permission\Middleware\PermissionMiddleware;
@@ -203,6 +205,37 @@ $routes = function () {
             Route::post('{scam_registration_amount}/status', 'changeStatus')->name('change-status');
         });
         Route::resource('scam-registration-amounts', ScamRegistrationAmountController::class);
+        Route::prefix('hr')->as('hr.')->group(function () {
+            Route::prefix('my')->as('my.')->controller(Hr\MyHrController::class)->group(function () {
+                Route::get('/', 'index')->name('index');
+                Route::post('check-in', 'checkIn')->name('check-in');
+                Route::post('check-out', 'checkOut')->name('check-out');
+                Route::post('leaves', 'applyLeave')->name('leaves.store');
+                Route::post('leaves/{id}/cancel', 'cancelLeave')->name('leaves.cancel')->whereNumber('id');
+                Route::post('team-leaves/{id}/decide', 'decideLeave')->name('team-leaves.decide')->whereNumber('id');
+            });
+            Route::post('companies/{company}/switch', [Hr\CompanyController::class, 'switch'])->name('companies.switch');
+            Route::resource('companies', Hr\CompanyController::class)->only('index', 'store', 'update');
+            Route::middleware(EnsureHrCompany::class)->group(function () {
+                Route::prefix('setup')->as('setup.')->controller(Hr\SetupController::class)->group(function () {
+                    $types = array_keys(Hr\SetupController::TYPES);
+                    Route::get('/', 'index')->name('index');
+                    Route::post('{type}', 'store')->name('store')->whereIn('type', $types);
+                    Route::put('{type}/{id}', 'update')->name('update')->whereIn('type', $types)->whereNumber('id');
+                    Route::delete('{type}/{id}', 'destroy')->name('destroy')->whereIn('type', $types)->whereNumber('id');
+                });
+                Route::prefix('employees')->as('employees.')->controller(Hr\EmployeeController::class)->group(function () {
+                    Route::post('import', 'import')->name('import');
+                    Route::post('{employee}/leave', 'leave')->name('leave');
+                    Route::post('{employee}/rejoin', 'rejoin')->name('rejoin');
+                });
+                Route::resource('employees', Hr\EmployeeController::class)->except('show', 'destroy');
+                Route::resource('attendance', Hr\AttendanceController::class)->only('index', 'store');
+                Route::get('leaves', [Hr\LeaveController::class, 'index'])->name('leaves.index');
+                Route::post('leaves/{leave}/decide', [Hr\LeaveController::class, 'decide'])->name('leaves.decide');
+                Route::post('leaves/{leave}/cancel', [Hr\LeaveController::class, 'cancel'])->name('leaves.cancel');
+            });
+        });
         Route::prefix('office')->as('office.')->controller(OfficeController::class)->group(function () {
             Route::get('is-office-timing', 'isOfficeTiming')->name('is-office-timing');
         });

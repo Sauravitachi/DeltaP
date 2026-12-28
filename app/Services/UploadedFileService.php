@@ -147,7 +147,7 @@ class UploadedFileService extends Service
         $decodedData = base64_decode($base64);
         $uniqueName = md5(uniqid(true)).'.png';
         $path = $directory.'/'.$uniqueName;
-        Storage::put($path, $decodedData);
+        Storage::disk('public')->put($path, $decodedData);
 
         return $path;
     }

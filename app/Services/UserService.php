@@ -102,7 +102,7 @@ class UserService extends Service
     public function createAvatar(User $user): string
     {
         if ($user->avatar) {
-            Storage::delete($user->avatar);
+            Storage::disk('public')->delete($user->avatar);
         }
 
         $base64 = Avatar::create(name: $user->name)

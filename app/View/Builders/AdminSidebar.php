@@ -16,6 +16,22 @@ class AdminSidebar extends Sidebar
         $this->add('chat', 'Chat Window', 'ti ti-message', route('admin.chat'));
         $this->add('meetings', 'Meetings', 'ti ti-calendar-event', route('admin.meetings.index'));
 
+        // HRMS
+        $this->add(name: 'hrms', title: 'HRMS', icon: 'ti ti-id-badge-2', url: null);
+        $this->addSubmenu(title: 'My HR', url: route('admin.hr.my.index'));
+
+        foreach ([
+            ['Employees', 'admin.hr.employees.index', Permission::HR_EMPLOYEE_MANAGE],
+            ['Attendance', 'admin.hr.attendance.index', Permission::HR_ATTENDANCE_MANAGE],
+            ['Leave', 'admin.hr.leaves.index', Permission::HR_LEAVE_MANAGE],
+            ['HR Setup', 'admin.hr.setup.index', Permission::HR_SETUP_MANAGE],
+            ['Companies', 'admin.hr.companies.index', Permission::COMPANY_MANAGE],
+        ] as [$title, $route, $permission]) {
+            if ($this->user->can($permission->value)) {
+                $this->addSubmenu(title: $title, url: route($route));
+            }
+        }
+
         // User Management
         if (
             $this->user->canAny([
