@@ -567,7 +567,7 @@
                         }
                     },
                     error: function() {
-                        toastr.error('Unable to fetch chat transcript');
+                        toast.error('Unable to fetch chat transcript');
                     }
                 });
             });

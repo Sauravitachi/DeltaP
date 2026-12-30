@@ -18,7 +18,7 @@ const toast = typeof Notyf == 'undefined' ? null : new Notyf({
         },
         {
             type: "primary",
-            background: "#0054a6",
+            background: "#0d7680",
             icon: {
                 className: "ti ti-info-circle fs-2 text-white",
                 tagName: "i",

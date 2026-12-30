@@ -26,7 +26,7 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            background: linear-gradient(to bottom right, #EEE, #AAA);
+            background: #f3f4f4;
         }
 
         .message {
@@ -41,7 +41,7 @@
             border-radius: 5px;
             width: 55px;
             height: 45px;
-            background-color: #333;
+            background-color: #0b3b42;
             animation: dip 1s;
             animation-delay: 1.5s;
         }
@@ -50,7 +50,7 @@
         .lock::after {
             content: "";
             position: absolute;
-            border-left: 5px solid #333;
+            border-left: 5px solid #0b3b42;
             height: 20px;
             width: 15px;
             left: calc(50% - 12.5px);
@@ -58,7 +58,7 @@
 
         .lock::before {
             top: -30px;
-            border: 5px solid #333;
+            border: 5px solid #0b3b42;
             border-bottom-color: transparent;
             border-radius: 15px 15px 0 0;
             height: 30px;
@@ -122,7 +122,7 @@
         .button-group button {
             padding: 10px 20px;
             border: none;
-            background-color: #333;
+            background-color: #0b3b42;
             color: #fff;
             cursor: pointer;
             border-radius: 5px;
@@ -131,8 +131,12 @@
             align-items: center;
         }
 
+        .button-group a {
+            text-decoration: none;
+        }
+
         .button-group button:hover {
-            background-color: #555;
+            background-color: #0d7680;
         }
 
         .button-group svg {

@@ -32,6 +32,7 @@
             font-feature-settings: "cv03", "cv04", "cv11";
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('assets/theme/velantrio.css') . '?v=' . @filemtime(public_path('assets/theme/velantrio.css')) }}">
 </head>
 <body class="d-flex flex-column">
     <script src="{{ asset('assets/theme/js/demo-theme.min.js') }}"></script>
@@ -105,9 +106,9 @@
             
         </div>
         <div class="col-12 col-lg-6 col-xl-8 d-none d-lg-block">
-            <!-- Photo -->
-            <div class="bg-cover h-100 min-vh-100"
-                style="background-image: url({{ asset('static/photos/login-bg.jpeg') }})">
+            <div class="login-panel">
+                <strong>Follow your case online</strong>
+                <p>Sign in with your phone number. We will send you a one-time code.</p>
             </div>
         </div>
     </div>

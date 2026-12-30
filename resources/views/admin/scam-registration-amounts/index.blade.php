@@ -108,7 +108,7 @@
                         render: function(data, type, row, meta) {
                             return badge({
                                 title: data ? 'Active' : 'InActive',
-                                color: data ? 'green' : 'red',
+                                color: data ? '#23803a' : '#c92a2a',
                                 classname: 'is-active-btn',
                                 dataId: row.id,
                                 dataValueId: data

@@ -66,6 +66,8 @@
 
     @stack('style')
 
+    <link rel="stylesheet" href="{{ asset('assets/theme/velantrio.css') . '?v=' . @filemtime(public_path('assets/theme/velantrio.css')) }}">
+
     <x-admin.microsoft-clarity />
 
 </head>

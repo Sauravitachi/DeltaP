@@ -31,13 +31,13 @@
 		}
 	
 		.text-purple{
-			color: #6435c9;
+			color: #0b3b42;
 		}
 		.text-grey{
-			color: #5f7f89;
+			color: #5a6668;
 		}
 		.text-blue{
-			color: #4fc1ea;
+			color: #0d7680;
 		}
 
 		.text-size-20-vh{
@@ -62,11 +62,7 @@
 		.bg-404{
 			height: 100%;
 			position: relative;
-			background: #eee;
-			background: -moz-linear-gradient(top, rgba(232,247,252,1) 0%, rgba(249,249,249,1) 100%); /* FF3.6-15 */
-			background: -webkit-linear-gradient(top, rgba(232,247,252,1) 0%,rgba(249,249,249,1) 100%); /* Chrome10-25,Safari5.1-6 */
-			background: linear-gradient(to bottom, rgba(232,247,252,1) 0%,rgba(249,249,249,1) 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
-			filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#e8f7fc', endColorstr='#f9f9f9',GradientType=0 ); /* IE6-9 */
+			background: #f3f4f4;
 		}
 
   .bottom-copy{
@@ -79,12 +75,6 @@
 		}
 
 		
-		.gears-grd1{
-			stop-color:#4fc1ea; stop-opacity:1
-		}
-		.gears-grd2{
-			stop-color:#6435c9; stop-opacity:1
-		}
 		
 		.gears-img{
 			position: absolute;
@@ -223,12 +213,8 @@
 		</section>
 
 		<div class="gears-img sm-hide">
-			<svg class="machine"xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="0 0 645 526" fill="url(#grad1)">
+			<svg class="machine"xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="0 0 645 526" fill="#0d7680">
 				<defs>
-					<linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
-						<stop offset="0%" class="gears-grd1" />
-						<stop offset="100%" class="gears-grd2" />
-					</linearGradient>
 				</defs>
 				<defs/>
 				<g>

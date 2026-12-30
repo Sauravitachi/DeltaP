@@ -29,6 +29,7 @@
             font-feature-settings: "cv03", "cv04", "cv11";
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('assets/theme/velantrio.css') . '?v=' . @filemtime(public_path('assets/theme/velantrio.css')) }}">
 
     
 
@@ -70,7 +71,7 @@
                         <label class="form-label">
                             Password
                         </label>
-                        <input name="password" type="password" class="form-control is-invalid"
+                        <input name="password" type="password" class="form-control"
                             placeholder="Your password" autocomplete="off">
                     </div>
                     <div class="mt-4">
@@ -110,10 +111,10 @@
             
         </div>
         <div class="col-12 col-lg-6 col-xl-8 d-none d-lg-block">
-            <!-- Photo -->
-            <div class="bg-cover h-50 min-vh-100">
-                <img src="{{ asset('assets/theme/img/image.jpeg') . '?v=' . $assetsVersion }}" alt="">
-            
+            <div class="login-panel">
+                <strong>Your cases, team and customers</strong>
+                <p>Sign in to pick up where you left off.</p>
+            </div>
         </div>
     </div>
     

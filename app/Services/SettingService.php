@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Constants\Setting as SettingConstant;
 use App\Http\Requests\Admin\BusinessSettingsRequest;
+use App\Models\Role;
 use App\Models\Setting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -45,7 +46,12 @@ class SettingService extends Service
             ActivityLogService::getInstance()->changedSetting(($status ? 'Enabled' : 'Disabled') . ' IP Based Login');
         }
 
-        if ($request->has('allowed_ips')) {
+        if ($request->has('allowed_ips') && $request->filled('role_id')) {
+            // An empty list means the role can log in from anywhere
+            $role = Role::findOrFail($request->input('role_id'));
+            $role->update(['allowed_ips' => $request->input('allowed_ips')]);
+            ActivityLogService::getInstance()->changedSetting("Updated Allowed IPs for {$role->name}");
+        } elseif ($request->has('allowed_ips')) {
             $ips = $request->input('allowed_ips');
             $this->set(SettingConstant::ALLOWED_IPS, $ips, 'login');
             ActivityLogService::getInstance()->changedSetting('Updated Allowed IPs for Login');

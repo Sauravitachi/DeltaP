@@ -6,7 +6,7 @@
 <div class="row mb-4 gy-4">
     <!-- Sales Targets -->
     <div class="col-xl-6">
-        <div class="card shadow-sm border-0 h-100" style="background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px);">
+        <div class="card h-100">
             <div class="card-header bg-transparent border-0 d-flex align-items-center justify-content-between pt-4 px-4">
                 <h3 class="card-title fw-bold text-primary mb-0">
                     <i class="ti ti-chart-arrows mr-2"></i> Sales Performance & Targets
@@ -25,7 +25,7 @@
                                 </div>
                             @endif
                             <div class="d-flex justify-content-between align-items-center mb-1">
-                                <span class="fw-semibold text-dark">
+                                <span class="fw-semibold text-body">
                                     <span class="text-muted small">#{{ $salesRank++ }}</span> {{ $user->name }}
                                 </span>
                                 @can(Permission::DASHBOARD_USER_STATS)
@@ -34,8 +34,8 @@
                                 </span>
                                 @endcan
                             </div>
-                            <div class="progress" style="height: 10px; border-radius: 5px; background-color: #f0f2f5;">
-                                <div class="progress-bar progress-bar-striped progress-bar-animated bg-primary" 
+                            <div class="progress" style="height: 10px; border-radius: 5px;">
+                                <div class="progress-bar bg-primary" 
                                      role="progressbar" 
                                      style="width: {{ $user->progress_percent }}%; border-radius: 5px;" 
                                      aria-valuenow="{{ $user->progress_percent }}" 
@@ -61,7 +61,7 @@
 
     <!-- Drafting Targets -->
     <div class="col-xl-6">
-        <div class="card shadow-sm border-0 h-100" style="background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px);">
+        <div class="card h-100">
             <div class="card-header bg-transparent border-0 d-flex align-items-center justify-content-between pt-4 px-4">
                 <h3 class="card-title fw-bold text-warning mb-0">
                     <i class="ti ti-pencil-check mr-2"></i> Drafting Performance & Targets
@@ -80,15 +80,15 @@
                                 </div>
                             @endif
                             <div class="d-flex justify-content-between align-items-center mb-1">
-                                <span class="fw-semibold text-dark">
+                                <span class="fw-semibold text-body">
                                     <span class="text-muted small">#{{ $draftingRank++ }}</span> {{ $user->name }}
                                 </span>
                                 <span class="badge bg-soft-warning text-warning px-2 py-1">
                                     {{ format_amount($user->actual_sales) }} / {{ format_amount($user->current_target->target_amount) }}
                                 </span>
                             </div>
-                            <div class="progress" style="height: 10px; border-radius: 5px; background-color: #f0f2f5;">
-                                <div class="progress-bar progress-bar-striped progress-bar-animated bg-warning" 
+                            <div class="progress" style="height: 10px; border-radius: 5px;">
+                                <div class="progress-bar bg-warning" 
                                      role="progressbar" 
                                      style="width: {{ $user->progress_percent }}%; border-radius: 5px;" 
                                      aria-valuenow="{{ $user->progress_percent }}" 
@@ -114,7 +114,6 @@
 </div>
 
 <style>
-    .bg-soft-primary { background-color: #e0f2ff; }
+    .bg-soft-primary { background-color: var(--tblr-primary-lt); }
     .bg-soft-warning { background-color: #fff8e1; }
-    .card:hover { transform: translateY(-3px); transition: all 0.3s ease; }
 </style>

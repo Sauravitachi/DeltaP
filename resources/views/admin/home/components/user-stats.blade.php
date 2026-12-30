@@ -1,6 +1,6 @@
 @php /** @var \App\DTO\DashboardStats $stat */ @endphp
 
-<h2 class="mb-2 fw-normal"><i class="ti ti-user-circle"></i> User Stats</h2>
+<h2 class="mb-2"><i class="ti ti-user-circle"></i> User Stats</h2>
     
 <div class="row">
 

@@ -109,7 +109,7 @@
 </div>
 @endsection
 
-@push('scripts')
+@push('script')
 <script>
     $('#chatbot-settings-form').on('submit', function(e) {
         e.preventDefault();
@@ -122,11 +122,11 @@
             data: $form.serialize(),
             success: function(res) {
                 if (res.success) {
-                    toastr.success('Chatbot Settings updated successfully!');
+                    toast.success('Chatbot Settings updated successfully!');
                 }
             },
             error: function(xhr) {
-                toastr.error('Failed to update settings. Please check fields.');
+                toast.error('Failed to update settings. Please check fields.');
             }
         });
     });

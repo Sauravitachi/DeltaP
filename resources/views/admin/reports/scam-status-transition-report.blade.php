@@ -135,7 +135,7 @@
                         dataTable.clear().rows.add(res.changes).draw();
                     },
                     error: function(err) {
-                        toastr.error('Failed to fetch report data.');
+                        toast.error('Failed to fetch report data.');
                     },
                     complete: function() {
                         overlayLoader.hide();

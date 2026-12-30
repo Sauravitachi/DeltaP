@@ -5,7 +5,7 @@
 
 <div class="card">
     <div class="card-body px-5">
-        <h3 class="card-title fs-2 fw-normal d-flex align-items-center">
+        <h3 class="card-title fs-2  d-flex align-items-center">
             <span><i class="ti ti-hierarchy me-2"></i> {{ ucfirst($type) }} Status Stats</span>
             <div class="ms-auto lh-1 d-flex align-items-center gap-3">
                 <x-admin.select class="select2" id="{{ $type }}-status-stats-user-select" :options="$users->pluck('name', 'id')->toArray()" placeholder='Select Assignee' />

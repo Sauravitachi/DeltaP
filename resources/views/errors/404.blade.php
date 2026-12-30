@@ -7,6 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <title>404 - Not Found | {{ config('settings.brand_name') }}</title>
     <link href="{{ asset('assets/theme/css/tabler.css') }}" rel="stylesheet" />
+    <link href="{{ asset('assets/theme/velantrio.css') . '?v=' . @filemtime(public_path('assets/theme/velantrio.css')) }}" rel="stylesheet" />
     <style>
       @import url("https://rsms.me/inter/inter.css");
     </style>

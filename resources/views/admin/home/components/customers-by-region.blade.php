@@ -45,7 +45,7 @@
                 zoomButtons: false,
                 // -------- Series --------
                 visualizeData: {
-                    scale: ['#cbe6ff', tabler.getColor("primary")],
+                    scale: ['#cfe5e7', tabler.getColor("primary")],
                     values: values,
                 },
                 onRegionTooltipShow: function (event, tooltip, code) {

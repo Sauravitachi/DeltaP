@@ -293,13 +293,13 @@
                     if (res.success) {
                         $('#sessionTranscriptModal .modal-body').html(res.html);
                         $('#sessionTranscriptModal').modal('show');
-                    } else if (typeof toastr !== 'undefined') {
-                        toastr.error(res.message || 'Failed to load chat transcript.');
+                    } else if (toast) {
+                        toast.error(res.message || 'Failed to load chat transcript.');
                     }
                 },
                 error: function() {
-                    if (typeof toastr !== 'undefined') {
-                        toastr.error('Failed to load chat transcript.');
+                    if (toast) {
+                        toast.error('Failed to load chat transcript.');
                     } else {
                         alert('Failed to load chat transcript.');
                     }

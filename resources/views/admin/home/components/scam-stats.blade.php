@@ -2,7 +2,7 @@
 
 @php $todayString = today()->toDateTimeString() @endphp
 
-<h2 class="mb-2 fw-normal"><i class="ti ti-briefcase"></i> Case Stats</h2>
+<h2 class="mb-2"><i class="ti ti-briefcase"></i> Case Stats</h2>
 
 <div class="row row-cards mb-4">
     

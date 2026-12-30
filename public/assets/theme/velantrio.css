@@ -1,0 +1,338 @@
+/*
+ * Panel theme. Loaded last, on top of Tabler: only colours, spacing and type.
+ * Solid colours only, no gradients. Change the look from the variables below.
+ */
+:root,
+[data-bs-theme="light"] {
+    --v-side: #0b3b42;
+    --v-side-raised: #125059;
+    --v-side-line: #1d5c65;
+    --v-side-ink: #d3e3e5;
+
+    --tblr-primary: #0d7680;
+    --tblr-primary-rgb: 13, 118, 128;
+    --tblr-primary-fg: #fff;
+    --tblr-primary-darken: #0a5f67;
+    --tblr-primary-lt: #e2f0f1;
+    --tblr-primary-lt-rgb: 226, 240, 241;
+    --tblr-blue: #0d7680;
+    --tblr-blue-rgb: 13, 118, 128;
+    --tblr-blue-lt: #e2f0f1;
+    --tblr-blue-lt-rgb: 226, 240, 241;
+    --tblr-link-color: #0d7680;
+    --tblr-link-color-rgb: 13, 118, 128;
+    --tblr-link-hover-color: #0a5f67;
+    --tblr-link-hover-color-rgb: 10, 95, 103;
+    --tblr-border-radius: 6px;
+    --tblr-border-radius-lg: 8px;
+    --dt-row-selected: 13, 118, 128;
+}
+
+body:not([data-bs-theme="dark"]) {
+    --tblr-body-bg: #f3f4f4;
+    --tblr-bg-surface-secondary: #eceeee;
+    --tblr-body-color: #1c2526;
+    --tblr-border-color: #dcdfe0;
+    --tblr-secondary: #5a6668;
+    --tblr-secondary-rgb: 90, 102, 104;
+}
+
+body[data-bs-theme="dark"] {
+    --tblr-body-bg: #111819;
+    --tblr-secondary: #a3b1b3;
+    --tblr-secondary-rgb: 163, 177, 179;
+    --tblr-secondary-color: #a3b1b3;
+    --tblr-bg-surface: #1a2324;
+    --tblr-bg-surface-secondary: #202b2c;
+    --tblr-bg-forms: #141c1d;
+    --tblr-border-color: #324042;
+    --tblr-primary-lt: #17393d;
+    --tblr-primary-lt-rgb: 23, 57, 61;
+    --tblr-blue-lt: #17393d;
+    --tblr-blue-lt-rgb: 23, 57, 61;
+    --tblr-link-color: #5dbcc5;
+    --tblr-link-color-rgb: 93, 188, 197;
+    --tblr-link-hover-color: #85d0d7;
+    --tblr-link-hover-color-rgb: 133, 208, 215;
+}
+
+body {
+    background-color: var(--tblr-body-bg);
+}
+
+/* Sidebar */
+aside.navbar-vertical {
+    --tblr-navbar-border-color: var(--v-side);
+    --tblr-navbar-active-bg: var(--tblr-primary);
+    background: var(--v-side);
+    scrollbar-color: var(--v-side-line) transparent;
+    scrollbar-width: thin;
+}
+
+aside.navbar-vertical .navbar-brand a {
+    color: #fff;
+    font-size: 1.125rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+aside.navbar-vertical .nav-link,
+aside.navbar-vertical .nav-link-icon,
+aside.navbar-vertical .dropdown-item {
+    color: var(--v-side-ink);
+}
+
+aside.navbar-vertical .nav-link-icon .h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: inherit;
+}
+
+aside.navbar-vertical .dropdown-item {
+    border-radius: 6px;
+}
+
+aside.navbar-vertical .nav-link:hover,
+aside.navbar-vertical .dropdown-item:hover,
+aside.navbar-vertical .dropdown-item:focus {
+    background: var(--v-side-raised);
+    color: #fff;
+}
+
+aside.navbar-vertical .nav-item.active > .nav-link,
+aside.navbar-vertical .nav-item.active > .nav-link .nav-link-icon {
+    color: #fff;
+    font-weight: 600;
+}
+
+aside.navbar-vertical .nav-item.active > .nav-link:not(.dropdown-toggle),
+aside.navbar-vertical .dropdown-item.active {
+    background: var(--tblr-primary);
+    color: #fff;
+}
+
+aside.navbar-vertical .nav-item.active::after {
+    display: none;
+}
+
+@media (min-width: 992px) {
+    aside.navbar-vertical.navbar-expand-lg .navbar-brand {
+        justify-content: flex-start;
+        text-align: start;
+        min-height: 3.5rem;
+        margin: 0;
+        padding: .75rem 1.375rem;
+        border-bottom: 1px solid var(--v-side-line);
+    }
+
+    aside.navbar-vertical .navbar-collapse .nav-item {
+        margin-inline: .625rem;
+    }
+
+    aside.navbar-vertical .navbar-collapse .nav-link {
+        padding-inline: .75rem;
+        border-radius: 6px;
+    }
+
+    aside.navbar-vertical.navbar-expand-lg .navbar-collapse .dropdown-menu .dropdown-item {
+        padding-left: 2.75rem;
+    }
+}
+
+/* Page header */
+.page-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.breadcrumb {
+    font-size: .8125rem;
+}
+
+/* Cards and stat widgets */
+.card {
+    --tblr-card-border-radius: 8px;
+    box-shadow: none !important;
+}
+
+.card-title {
+    font-weight: 600;
+}
+
+.page-body .subheader,
+.stat-label {
+    font-size: .875rem !important;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--tblr-secondary);
+}
+
+.stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    color: var(--tblr-body-color);
+}
+
+/* One solid colour for every tile: the icon says what it is */
+.stat-icon {
+    background: var(--tblr-primary) !important;
+    border-radius: 8px;
+    font-size: 1.25rem;
+}
+
+.stat-card .row {
+    align-items: flex-start !important;
+}
+
+a:has(> .stat-card) {
+    display: block;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+}
+
+a:hover > .stat-card,
+a:focus-visible > .stat-card {
+    border-color: var(--tblr-primary);
+}
+
+/* Tables */
+.table > thead > tr > th,
+table.dataTable > thead > tr > th {
+    font-size: .8125rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--tblr-body-color);
+    background-color: var(--tblr-bg-surface-secondary) !important;
+}
+
+table.dataTable > tbody > tr.selected > * {
+    background: #0d7680 !important;
+    box-shadow: none !important;
+}
+
+/* Buttons and forms */
+.btn {
+    font-weight: 600;
+}
+
+.form-label {
+    font-weight: 600;
+}
+
+:is(a, button, .btn, .form-check-input):focus-visible {
+    outline: 2px solid var(--tblr-primary);
+    outline-offset: 2px;
+}
+
+aside.navbar-vertical :is(a, button):focus-visible {
+    outline-color: #fff;
+    outline-offset: -2px;
+}
+
+.select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option.select2-results__option--selected,
+.select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option[aria-selected="true"]:not(.select2-results__option--highlighted) {
+    color: #fff !important;
+    background-color: var(--tblr-primary) !important;
+    border-color: var(--tblr-primary) !important;
+}
+
+/* Same corners and text size on every control */
+.select2-container--bootstrap-5 .select2-selection,
+div.dt-container .dt-search input,
+div.dt-container .dt-length select {
+    min-height: 2.5rem;
+    font-size: .875rem !important;
+    border-color: var(--tblr-border-color) !important;
+    border-radius: var(--tblr-border-radius) !important;
+}
+
+.select2-container--bootstrap-5 .select2-selection--single {
+    display: flex;
+    align-items: center;
+}
+
+.page-body :is(h1, h2, h3) {
+    font-weight: 600;
+}
+
+/* Customer panel */
+.modern-bg {
+    background: var(--tblr-body-bg) !important;
+}
+
+.modern-header {
+    background: var(--v-side) !important;
+    box-shadow: none;
+}
+
+.modern-card {
+    background: var(--tblr-bg-surface) !important;
+    border-color: var(--tblr-border-color);
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+.modern-footer {
+    color: var(--tblr-secondary) !important;
+    background: transparent !important;
+    border-top-color: var(--tblr-border-color);
+}
+
+.modern-link,
+.modern-link:hover {
+    color: var(--tblr-link-color) !important;
+}
+
+/* Login pages */
+.login-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 100vh;
+    padding: clamp(2rem, 5vw, 5rem);
+    color: #fff;
+    background: var(--v-side);
+}
+
+.login-panel strong {
+    max-width: 14ch;
+    font-size: clamp(2.25rem, 4vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.05;
+}
+
+.login-panel p {
+    max-width: 44ch;
+    margin: 1rem 0 0;
+    font-size: 1.0625rem;
+    color: var(--v-side-ink);
+}
+
+/* The sidebar already shows the name */
+aside.navbar-vertical ~ header.navbar .navbar-brand {
+    display: none;
+}
+
+body[data-bs-theme="dark"] .btn-outline-primary:not(:hover, :active, .active) {
+    --tblr-btn-color: #5dbcc5;
+    --tblr-btn-border-color: #5dbcc5;
+    color: #5dbcc5;
+}
+
+body[data-bs-theme="dark"] .select2-container--bootstrap-5 .select2-selection {
+    border-color: var(--tblr-border-color) !important;
+}
+
+body[data-bs-theme="dark"] > .page > header.navbar .nav-link {
+    color: var(--tblr-body-color);
+}
+
+.border-primary {
+    border-color: var(--tblr-primary) !important;
+}

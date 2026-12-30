@@ -54,14 +54,14 @@
 </div>
 
 <!-- Celebration Modal Overlay -->
-<div id="celebration-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(12px); z-index: 10000; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.5s ease;">
+<div id="celebration-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(8, 40, 45, 0.85); z-index: 10000; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.5s ease;">
     <!-- Celebration Content Card -->
-    <div id="celebration-card" style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 24px; width: 90%; max-width: 480px; padding: 40px 30px; text-align: center; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); transform: scale(0.8); transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); color: #f8fafc; font-family: 'Outfit', 'Inter', sans-serif;">
+    <div id="celebration-card" style="background: #0b3b42; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 24px; width: 90%; max-width: 480px; padding: 40px 30px; text-align: center; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); transform: scale(0.8); transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); color: #f8fafc; font-family: 'Outfit', 'Inter', sans-serif;">
         
         <!-- Glowing Avatar Container -->
         <div style="position: relative; width: 130px; height: 130px; margin: 0 auto 24px;">
-            <div class="celebration-avatar-glow" style="position: absolute; top: -5px; left: -5px; right: -5px; bottom: -5px; background: linear-gradient(45deg, #00f2fe, #4facfe, #0000ff); border-radius: 50%; opacity: 0.8; filter: blur(8px); animation: pulse-glow 2s infinite alternate;"></div>
-            <img id="celebration-avatar" src="" alt="User Avatar" style="position: relative; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 4px solid #1e293b; z-index: 2;" />
+            <div class="celebration-avatar-glow" style="position: absolute; top: -5px; left: -5px; right: -5px; bottom: -5px; background: #0d7680; border-radius: 50%; animation: pulse-glow 2s infinite alternate;"></div>
+            <img id="celebration-avatar" src="" alt="User Avatar" style="position: relative; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 4px solid #0b3b42; z-index: 2;" />
         </div>
 
         <!-- Success Badge -->
@@ -74,13 +74,13 @@
         <p id="celebration-message" style="font-size: 0.95rem; color: #94a3b8; margin-bottom: 24px;"></p>
 
         <!-- Elegant Quote Block -->
-        <div style="position: relative; background: rgba(255, 255, 255, 0.03); border-left: 4px solid #00f2fe; padding: 16px 20px; border-radius: 0 16px 16px 0; margin-bottom: 30px; text-align: left;">
-            <span style="position: absolute; top: -15px; left: 10px; font-size: 4rem; color: rgba(0, 242, 254, 0.15); font-family: Georgia, serif; pointer-events: none; line-height: 1;">&ldquo;</span>
+        <div style="position: relative; background: rgba(255, 255, 255, 0.03); border-left: 4px solid #5dbcc5; padding: 16px 20px; border-radius: 0 16px 16px 0; margin-bottom: 30px; text-align: left;">
+            <span style="position: absolute; top: -15px; left: 10px; font-size: 4rem; color: rgba(93, 188, 197, 0.25); font-family: Georgia, serif; pointer-events: none; line-height: 1;">&ldquo;</span>
             <p id="celebration-quote" style="font-style: italic; font-size: 0.95rem; color: #e2e8f0; line-height: 1.5; margin: 0; font-family: Georgia, serif; position: relative; z-index: 1;"></p>
         </div>
 
         <!-- Celebration Action Button -->
-        <button id="celebration-close-btn" style="background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%); color: #fff; font-size: 0.95rem; font-weight: 600; padding: 12px 36px; border: none; border-radius: 12px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 10px 20px -5px rgba(79, 172, 254, 0.4);">
+        <button id="celebration-close-btn" style="background: #0d7680; color: #fff; font-size: 0.95rem; font-weight: 600; padding: 12px 36px; border: none; border-radius: 12px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;">
             Awesome!
         </button>
 
@@ -94,7 +94,6 @@
     }
     #celebration-close-btn:hover {
         transform: translateY(-2px);
-        box-shadow: 0 12px 24px -5px rgba(79, 172, 254, 0.6);
     }
     #celebration-close-btn:active {
         transform: translateY(0);

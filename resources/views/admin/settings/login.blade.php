@@ -103,8 +103,8 @@
                         },
                         success: (res) => {
                             togglePanelLoginSwitchText(status);
-                            if (typeof toastr !== 'undefined') {
-                                toastr.success('Panel Login status updated!');
+                            if (toast) {
+                                toast.success('Panel Login status updated!');
                             }
                         },
                         complete: () => overlayLoader.hide(),
@@ -129,15 +129,15 @@
                             allowed_ips: value
                         },
                         success: (res) => {
-                            if (typeof toastr !== 'undefined') {
-                                toastr.success('Allowed IPs updated successfully!');
+                            if (toast) {
+                                toast.success('Allowed IPs updated successfully!');
                             } else {
                                 alert('Allowed IPs updated successfully!');
                             }
                         },
                         error: (xhr) => {
-                            if (typeof toastr !== 'undefined') {
-                                toastr.error('Failed to update allowed IPs.');
+                            if (toast) {
+                                toast.error('Failed to update allowed IPs.');
                             } else {
                                 alert('Failed to update allowed IPs.');
                             }
@@ -154,8 +154,8 @@
             $('#copyCurrentIp').on('click', function() {
                 const ip = $(this).text();
                 navigator.clipboard.writeText(ip);
-                if (typeof toastr !== 'undefined') {
-                    toastr.success('IP Address copied to clipboard!');
+                if (toast) {
+                    toast.success('IP Address copied to clipboard!');
                 } else {
                     alert('IP Copied!');
                 }

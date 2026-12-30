@@ -186,7 +186,7 @@
                         render: function(data, type, row, meta) {
                             return badge({
                                 title: data ? 'Active' : 'InActive',
-                                color: data ? 'green' : 'red',
+                                color: data ? '#23803a' : '#c92a2a',
                                 classname: 'user-status-badge',
                                 dataId: row['id'],
                                 dataValueId: data

@@ -1,17 +1,19 @@
-<div class="card border-left-{{ $variant ?? 'primary' }} shadow h-100">
+<div class="card stat-card h-100">
     <div class="card-body">
         <div class="row no-gutters align-items-center">
             <div class="col mr-2">
-                <div class="fs-3 font-weight-bold text-{{ $variant ?? 'primary' }} text-uppercase mb-1">
+                <div class="stat-label mb-1">
                     {{ $title }}
                 </div>
-                <div class="h3 mb-0 font-weight-bold text-gray-800">
+                <div class="stat-value">
                     {!! $value !!}
                 </div>
             </div>
             @isset($icon)
                 <div class="col-auto">
-                    <i class="{{ $icon }} fs-1 text-secondary"></i>
+                    <span class="avatar stat-icon text-white bg-{{ $variant ?? 'primary' }}">
+                        <i class="{{ $icon }}"></i>
+                    </span>
                 </div>
             @endisset
         </div>

@@ -1,5 +1,7 @@
 <?php
 return [
+    // Name shown in the sidebar, page titles, footer and emails
+    'brand_name' => env('BRAND_NAME', 'DeltaP'),
     // Default format for displaying date and time throughout the application
     'clean_datetime_format' => 'Y-m-d H:i:s',
     // Phone numbers to bypass from being recorded as scam leads
