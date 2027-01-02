@@ -18,7 +18,7 @@ const toast = typeof Notyf == 'undefined' ? null : new Notyf({
         },
         {
             type: "primary",
-            background: "#0d7680",
+            background: "#1668dc",
             icon: {
                 className: "ti ti-info-circle fs-2 text-white",
                 tagName: "i",
@@ -474,9 +474,23 @@ function handleNavbarMenu() {
 }
 
 function setPanelTheme(theme) {
-    const themeKey = "tablerTheme";
+    theme = theme === "dark" ? "dark" : "light";
     document.body[theme === "dark" ? "setAttribute" : "removeAttribute"]("data-bs-theme", "dark");
-    localStorage.setItem(themeKey, theme);
+    localStorage.setItem("tablerTheme", theme);
+    document.dispatchEvent(new CustomEvent("panel:theme", { detail: theme }));
+}
+
+// Switches at once, then saves the choice for the user's next visit
+function togglePanelTheme() {
+    const theme = document.body.getAttribute("data-bs-theme") === "dark" ? "light" : "dark";
+    setPanelTheme(theme);
+
+    $.ajax({
+        url: window.themePreferenceUrl,
+        method: "PUT",
+        data: { theme },
+        headers: { "X-CSRF-TOKEN": $("#csrf").attr("content") },
+    }).fail(() => toast?.error("Your theme choice could not be saved."));
 }
 
 

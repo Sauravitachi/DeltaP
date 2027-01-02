@@ -11,11 +11,11 @@
         <div class="card"><div class="card-body">Your login is not linked to an employee record yet. Ask HR to add you.</div></div>
     @else
         @php($time = fn ($value) => $value?->setTimezone($employee->company->timezone)->format('h:i A'))
-        <div class="row g-3">
+        <div class="row g-3" data-shows-work>
             <div class="col-lg-4">
                 <div class="card mb-3">
                     <div class="card-body">
-                        <h3 class="card-title">{{ $employee->company->name }}</h3>
+                        <h3 class="card-title">{{ $employee->name }}</h3>
                         <p class="text-secondary">
                             {{ $employee->code }}@if ($employee->shift), {{ $employee->shift->name }} shift, {{ substr($employee->shift->starts_at, 0, 5) }} to {{ substr($employee->shift->ends_at, 0, 5) }}@endif
                         </p>

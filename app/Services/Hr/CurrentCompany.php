@@ -2,19 +2,16 @@
 
 namespace App\Services\Hr;
 
-use App\Constants\Permission;
 use App\Models\Company;
 use App\Models\Hr\Employee;
 use App\Models\User;
 
 /**
- * Which company the signed-in user is working in.
- * Company managers can switch; everyone else is fixed to the company that employs them.
+ * The single company all HR records belong to. It is internal: users never see or choose it,
+ * and it is created the first time it is needed.
  */
 class CurrentCompany
 {
-    public const SESSION_KEY = 'hr_company_id';
-
     public static function id(): ?int
     {
         $user = auth()->user();
@@ -47,27 +44,17 @@ class CurrentCompany
     }
 
     /**
-     * The signed-in user's own employee record, whichever company is selected.
+     * The signed-in user's own employee record.
      */
     public static function employeeOf(User $user): ?Employee
     {
         return Employee::withoutGlobalScope('company')->where('user_id', $user->id)->whereNull('left_on')->first();
     }
 
-    private static function resolve(User $user): ?int
+    private static function resolve(User $user): int
     {
-        $ownCompany = self::employeeOf($user)?->company_id;
-
-        if (! $user->can(Permission::COMPANY_MANAGE->value)) {
-            return $ownCompany;
-        }
-
-        $selected = request()->hasSession() ? request()->session()->get(self::SESSION_KEY) : null;
-
-        if ($selected && Company::whereKey($selected)->exists()) {
-            return (int) $selected;
-        }
-
-        return $ownCompany ?? Company::min('id');
+        return self::employeeOf($user)?->company_id
+            ?? Company::min('id')
+            ?? Company::firstOrCreate(['name' => 'Main'])->id;
     }
 }

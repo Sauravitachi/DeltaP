@@ -7,12 +7,12 @@
     <!-- Sales Targets -->
     <div class="col-xl-6">
         <div class="card h-100">
-            <div class="card-header bg-transparent border-0 d-flex align-items-center justify-content-between pt-4 px-4">
-                <h3 class="card-title fw-bold text-primary mb-0">
-                    <i class="ti ti-chart-arrows mr-2"></i> Sales Performance & Targets
+            <div class="card-header bg-transparent border-0 d-flex align-items-center justify-content-between pt-3">
+                <h3 class="card-title mb-0">
+                    Sales Performance & Targets
                 </h3>
             </div>
-            <div class="card-body px-4">
+            <div class="card-body pt-2">
                 @php $salesRank = 1; @endphp
                 @forelse($salesUsers as $user)
                     @if($user->getAttribute('current_target'))
@@ -34,7 +34,7 @@
                                 </span>
                                 @endcan
                             </div>
-                            <div class="progress" style="height: 10px; border-radius: 5px;">
+                            <div class="progress" style="height: 6px; border-radius: 3px;">
                                 <div class="progress-bar bg-primary" 
                                      role="progressbar" 
                                      style="width: {{ $user->progress_percent }}%; border-radius: 5px;" 
@@ -62,12 +62,12 @@
     <!-- Drafting Targets -->
     <div class="col-xl-6">
         <div class="card h-100">
-            <div class="card-header bg-transparent border-0 d-flex align-items-center justify-content-between pt-4 px-4">
-                <h3 class="card-title fw-bold text-warning mb-0">
-                    <i class="ti ti-pencil-check mr-2"></i> Drafting Performance & Targets
+            <div class="card-header bg-transparent border-0 d-flex align-items-center justify-content-between pt-3">
+                <h3 class="card-title mb-0">
+                    Drafting Performance & Targets
                 </h3>
             </div>
-            <div class="card-body px-4">
+            <div class="card-body pt-2">
                 @php $draftingRank = 1; @endphp
                 @forelse($draftingUsers as $user)
                     @if($user->getAttribute('current_target'))
@@ -87,8 +87,8 @@
                                     {{ format_amount($user->actual_sales) }} / {{ format_amount($user->current_target->target_amount) }}
                                 </span>
                             </div>
-                            <div class="progress" style="height: 10px; border-radius: 5px;">
-                                <div class="progress-bar bg-warning" 
+                            <div class="progress" style="height: 6px; border-radius: 3px;">
+                                <div class="progress-bar bg-primary" 
                                      role="progressbar" 
                                      style="width: {{ $user->progress_percent }}%; border-radius: 5px;" 
                                      aria-valuenow="{{ $user->progress_percent }}" 
@@ -115,5 +115,5 @@
 
 <style>
     .bg-soft-primary { background-color: var(--tblr-primary-lt); }
-    .bg-soft-warning { background-color: #fff8e1; }
+    .bg-soft-warning { background-color: var(--tblr-warning-lt); }
 </style>

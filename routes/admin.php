@@ -38,8 +38,8 @@ use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\UserActivityController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\WhatsappMessageLogController;
+use App\Http\Controllers\Admin\Work;
 use App\Http\Middleware\AdminAccessMiddleware;
-use App\Http\Middleware\EnsureHrCompany;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Route;
 use Spatie\Permission\Middleware\PermissionMiddleware;
@@ -170,6 +170,7 @@ $routes = function () {
         Route::prefix('preferences')->as('preferences.')->controller(PreferenceController::class)->group(function () {
             Route::get('/', 'index')->name('index');
             Route::put('/', 'update')->name('update');
+            Route::put('theme', 'updateTheme')->name('theme');
         });
         Route::prefix('settings')->as('settings.')->controller(SettingsController::class)->group(function () {
             Route::match([HttpMethod::GET->value, HttpMethod::POST->value], 'login', 'login')->name('login');
@@ -214,27 +215,41 @@ $routes = function () {
                 Route::post('leaves/{id}/cancel', 'cancelLeave')->name('leaves.cancel')->whereNumber('id');
                 Route::post('team-leaves/{id}/decide', 'decideLeave')->name('team-leaves.decide')->whereNumber('id');
             });
-            Route::post('companies/{company}/switch', [Hr\CompanyController::class, 'switch'])->name('companies.switch');
-            Route::resource('companies', Hr\CompanyController::class)->only('index', 'store', 'update');
-            Route::middleware(EnsureHrCompany::class)->group(function () {
-                Route::prefix('setup')->as('setup.')->controller(Hr\SetupController::class)->group(function () {
-                    $types = array_keys(Hr\SetupController::TYPES);
-                    Route::get('/', 'index')->name('index');
-                    Route::post('{type}', 'store')->name('store')->whereIn('type', $types);
-                    Route::put('{type}/{id}', 'update')->name('update')->whereIn('type', $types)->whereNumber('id');
-                    Route::delete('{type}/{id}', 'destroy')->name('destroy')->whereIn('type', $types)->whereNumber('id');
-                });
-                Route::prefix('employees')->as('employees.')->controller(Hr\EmployeeController::class)->group(function () {
-                    Route::post('import', 'import')->name('import');
-                    Route::post('{employee}/leave', 'leave')->name('leave');
-                    Route::post('{employee}/rejoin', 'rejoin')->name('rejoin');
-                });
-                Route::resource('employees', Hr\EmployeeController::class)->except('show', 'destroy');
-                Route::resource('attendance', Hr\AttendanceController::class)->only('index', 'store');
-                Route::get('leaves', [Hr\LeaveController::class, 'index'])->name('leaves.index');
-                Route::post('leaves/{leave}/decide', [Hr\LeaveController::class, 'decide'])->name('leaves.decide');
-                Route::post('leaves/{leave}/cancel', [Hr\LeaveController::class, 'cancel'])->name('leaves.cancel');
+            Route::prefix('setup')->as('setup.')->controller(Hr\SetupController::class)->group(function () {
+                $types = array_keys(Hr\SetupController::TYPES);
+                Route::get('/', 'index')->name('index');
+                Route::post('{type}', 'store')->name('store')->whereIn('type', $types);
+                Route::put('{type}/{id}', 'update')->name('update')->whereIn('type', $types)->whereNumber('id');
+                Route::delete('{type}/{id}', 'destroy')->name('destroy')->whereIn('type', $types)->whereNumber('id');
             });
+            Route::prefix('employees')->as('employees.')->controller(Hr\EmployeeController::class)->group(function () {
+                Route::post('import', 'import')->name('import');
+                Route::post('{employee}/leave', 'leave')->name('leave');
+                Route::post('{employee}/rejoin', 'rejoin')->name('rejoin');
+            });
+            Route::resource('employees', Hr\EmployeeController::class)->except('show', 'destroy');
+            Route::resource('attendance', Hr\AttendanceController::class)->only('index', 'store');
+            Route::get('leaves', [Hr\LeaveController::class, 'index'])->name('leaves.index');
+            Route::post('leaves/{leave}/decide', [Hr\LeaveController::class, 'decide'])->name('leaves.decide');
+            Route::post('leaves/{leave}/cancel', [Hr\LeaveController::class, 'cancel'])->name('leaves.cancel');
+        });
+        Route::prefix('checklist')->as('checklist.')->controller(Work\ChecklistController::class)->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('/', 'store')->name('store');
+            Route::post('items/{item}/tick', 'tickItem')->name('items.tick');
+            Route::delete('items/{item}', 'destroyItem')->name('items.destroy');
+            Route::post('tasks/{task}/tick', 'tickTask')->name('tasks.tick');
+            Route::delete('tasks/{task}', 'destroyTask')->name('tasks.destroy');
+        });
+        Route::resource('team', Work\TeamController::class)->only('index', 'store');
+        Route::post('pipeline/{deal}/move', [Work\DealController::class, 'move'])->name('pipeline.move');
+        Route::resource('pipeline', Work\DealController::class)->only('index', 'store', 'update', 'destroy')->parameters(['pipeline' => 'deal']);
+        Route::resource('clients', Work\ClientController::class)->only('index', 'store', 'show', 'update', 'destroy');
+        Route::post('projects/{project}/state', [Work\ProjectController::class, 'state'])->name('projects.state');
+        Route::resource('projects', Work\ProjectController::class)->only('index', 'store', 'update', 'destroy');
+        Route::prefix('assistant')->as('assistant.')->controller(Work\AssistantController::class)->middleware('throttle:30,1')->group(function () {
+            Route::post('ask', 'ask')->name('ask');
+            Route::post('speak', 'speak')->name('speak');
         });
         Route::prefix('office')->as('office.')->controller(OfficeController::class)->group(function () {
             Route::get('is-office-timing', 'isOfficeTiming')->name('is-office-timing');

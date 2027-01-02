@@ -1,7 +1,7 @@
 @use(Diglactic\Breadcrumbs\Breadcrumbs)
 
 @extends('admin.layouts.app', [
-    'pageTitle' => "HR Setup: {$company->name}",
+    'pageTitle' => 'HR Setup',
     'breadcrumbs' => Breadcrumbs::render('admin.hr', 'HR Setup'),
 ])
 

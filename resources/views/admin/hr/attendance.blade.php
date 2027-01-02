@@ -1,12 +1,13 @@
 @use(Diglactic\Breadcrumbs\Breadcrumbs)
 
 @extends('admin.layouts.app', [
-    'pageTitle' => "Attendance: {$company->name}",
+    'pageTitle' => 'Attendance',
     'breadcrumbs' => Breadcrumbs::render('admin.hr', 'Attendance'),
 ])
 
 @section('content')
     @include('admin.hr._errors')
+    @include('admin.hr._today')
     <form class="d-flex flex-wrap gap-2 mb-3" method="GET">
         <input class="form-control w-auto" type="month" name="month" value="{{ $month }}" required aria-label="Month">
         <select class="form-select w-auto" name="department_id" aria-label="Department">

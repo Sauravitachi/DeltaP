@@ -31,13 +31,13 @@
 		}
 	
 		.text-purple{
-			color: #0b3b42;
+			color: #0d1620;
 		}
 		.text-grey{
 			color: #5a6668;
 		}
 		.text-blue{
-			color: #0d7680;
+			color: #1668dc;
 		}
 
 		.text-size-20-vh{
@@ -213,7 +213,7 @@
 		</section>
 
 		<div class="gears-img sm-hide">
-			<svg class="machine"xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="0 0 645 526" fill="#0d7680">
+			<svg class="machine"xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="0 0 645 526" fill="#1668dc">
 				<defs>
 				</defs>
 				<defs/>

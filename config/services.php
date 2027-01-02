@@ -35,9 +35,17 @@ return [
         ],
     ],
 
+    // Optional: natural voices for the voice assistant. Without a key it uses the browser's own voice.
+    'openai' => [
+        'api_key' => env('OPENAI_API_KEY'),
+        'speech_model' => env('OPENAI_SPEECH_MODEL', 'gpt-4o-mini-tts'),
+    ],
+
     'gemini' => [
         'api_key' => env('GEMINI_API_KEY'),
         'model' => env('GEMINI_MODEL', 'gemini-3.5-flash-lite'),
+        // The voice assistant does longer jobs, so it can use a stronger model than the website chatbot
+        'assistant_model' => env('GEMINI_ASSISTANT_MODEL', env('GEMINI_MODEL', 'gemini-3.5-flash-lite')),
     ],
 
 ];

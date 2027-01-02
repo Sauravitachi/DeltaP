@@ -176,6 +176,35 @@ class AttendanceService
         });
     }
 
+    /**
+     * Where everyone is on one day, for the day board and the voice assistant.
+     *
+     * @return Collection<int, array{employee: Employee, status: string, attendance: ?Attendance}>
+     */
+    public function day(string $date): Collection
+    {
+        $employees = Employee::where('joined_on', '<=', $date)
+            ->where(fn ($q) => $q->whereNull('left_on')->orWhere('left_on', '>=', $date))
+            ->with('designation')->orderBy('name')->get();
+
+        return $this->register($employees, substr($date, 0, 7))->toBase()->map(function (array $row) use ($date): array {
+            ['code' => $code, 'attendance' => $attendance] = $row['days'][$date];
+
+            return [
+                'employee' => $row['employee'],
+                'attendance' => $attendance,
+                'status' => match (true) {
+                    in_array($code, ['P', 'HD']) && $attendance->late_minutes > 0 => 'late',
+                    in_array($code, ['P', 'HD']) => 'present',
+                    in_array($code, ['L', 'HL']) => 'leave',
+                    in_array($code, ['H', 'WO']) => 'off',
+                    $code === 'A' => 'absent',
+                    default => 'waiting', // today, and not checked in yet
+                },
+            ];
+        });
+    }
+
     public function isWeeklyOff(Employee $employee, string $date): bool
     {
         return in_array((int) date('w', strtotime($date)), array_map('intval', $employee->shift?->weekly_off ?? []), true);

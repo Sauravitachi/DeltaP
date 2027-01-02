@@ -293,3 +293,15 @@ function is_office_time(?Carbon $datetime = null): bool
     // Check if the given time falls between office start and end times.
     return $targetDateTime->between($officeTimings[0], $officeTimings[1]);
 }
+
+/**
+ * An amount in rupees with Indian digit grouping, such as ₹12,34,567
+ */
+function rupees(float|int|string|null $amount): string
+{
+    $whole = (string) abs((int) round((float) $amount));
+    $head = substr($whole, 0, -3);
+    $grouped = $head === '' ? $whole : preg_replace('/\B(?=(\d{2})+$)/', ',', $head).','.substr($whole, -3);
+
+    return ((float) $amount < 0 ? '-' : '').'₹'.$grouped;
+}

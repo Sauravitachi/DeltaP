@@ -4,56 +4,81 @@
  */
 :root,
 [data-bs-theme="light"] {
-    --v-side: #0b3b42;
-    --v-side-raised: #125059;
-    --v-side-line: #1d5c65;
-    --v-side-ink: #d3e3e5;
+    --v-panel: #0d1620;
+    --v-panel-ink: #c3cdd8;
 
-    --tblr-primary: #0d7680;
-    --tblr-primary-rgb: 13, 118, 128;
+    --v-side: #ffffff;
+    --v-side-raised: #ededee;
+    --v-side-line: #d9dadc;
+    --v-side-ink: #44484e;
+    --v-side-ink-strong: #14171b;
+    --v-side-active: #1668dc;
+    --v-side-active-ink: #ffffff;
+
+    --v-mark: #1668dc;
+    --v-button: #e4e5e7;
+    --v-button-hover: #d5d7da;
+
+    --tblr-primary: #1668dc;
+    --tblr-primary-rgb: 22, 104, 220;
     --tblr-primary-fg: #fff;
-    --tblr-primary-darken: #0a5f67;
-    --tblr-primary-lt: #e2f0f1;
-    --tblr-primary-lt-rgb: 226, 240, 241;
-    --tblr-blue: #0d7680;
-    --tblr-blue-rgb: 13, 118, 128;
-    --tblr-blue-lt: #e2f0f1;
-    --tblr-blue-lt-rgb: 226, 240, 241;
-    --tblr-link-color: #0d7680;
-    --tblr-link-color-rgb: 13, 118, 128;
-    --tblr-link-hover-color: #0a5f67;
-    --tblr-link-hover-color-rgb: 10, 95, 103;
-    --tblr-border-radius: 6px;
-    --tblr-border-radius-lg: 8px;
-    --dt-row-selected: 13, 118, 128;
+    --tblr-primary-darken: #1259c3;
+    --tblr-primary-lt: #e6f0fd;
+    --tblr-primary-lt-rgb: 230, 240, 253;
+    --tblr-blue: #1668dc;
+    --tblr-blue-rgb: 22, 104, 220;
+    --tblr-blue-lt: #e6f0fd;
+    --tblr-blue-lt-rgb: 230, 240, 253;
+    --tblr-link-color: #1259c3;
+    --tblr-link-color-rgb: 18, 89, 195;
+    --tblr-link-hover-color: #0e479d;
+    --tblr-link-hover-color-rgb: 14, 71, 157;
+    --tblr-border-radius: 8px;
+    --tblr-border-radius-lg: 12px;
+    --dt-row-selected: 22, 104, 220;
 }
 
 body:not([data-bs-theme="dark"]) {
-    --tblr-body-bg: #f3f4f4;
-    --tblr-bg-surface-secondary: #eceeee;
-    --tblr-body-color: #1c2526;
-    --tblr-border-color: #dcdfe0;
-    --tblr-secondary: #5a6668;
-    --tblr-secondary-rgb: 90, 102, 104;
+    --tblr-body-bg: #f2f2f3;
+    --tblr-bg-surface-secondary: #ededee;
+    --tblr-body-color: #14171b;
+    --tblr-border-color: #d9dadc;
+    --tblr-secondary: #585d65;
+    --tblr-secondary-rgb: 88, 93, 101;
 }
 
 body[data-bs-theme="dark"] {
-    --tblr-body-bg: #111819;
-    --tblr-secondary: #a3b1b3;
-    --tblr-secondary-rgb: 163, 177, 179;
-    --tblr-secondary-color: #a3b1b3;
-    --tblr-bg-surface: #1a2324;
-    --tblr-bg-surface-secondary: #202b2c;
-    --tblr-bg-forms: #141c1d;
-    --tblr-border-color: #324042;
-    --tblr-primary-lt: #17393d;
-    --tblr-primary-lt-rgb: 23, 57, 61;
-    --tblr-blue-lt: #17393d;
-    --tblr-blue-lt-rgb: 23, 57, 61;
-    --tblr-link-color: #5dbcc5;
-    --tblr-link-color-rgb: 93, 188, 197;
-    --tblr-link-hover-color: #85d0d7;
-    --tblr-link-hover-color-rgb: 133, 208, 215;
+    color-scheme: dark;
+
+    --v-side: #15181d;
+    --v-side-raised: #21262d;
+    --v-side-line: #2b3139;
+    --v-side-ink: #b0b7c0;
+    --v-side-ink-strong: #f4f5f7;
+    --v-side-active: #1668dc;
+    --v-side-active-ink: #ffffff;
+
+    --v-mark: #3b82f6;
+    --v-button: #2b3139;
+    --v-button-hover: #39414b;
+
+    --tblr-body-bg: #0d0f12;
+    --tblr-body-color: #eceef1;
+    --tblr-secondary: #a0a8b2;
+    --tblr-secondary-rgb: 160, 168, 178;
+    --tblr-secondary-color: #a0a8b2;
+    --tblr-bg-surface: #181c22;
+    --tblr-bg-surface-secondary: #232830;
+    --tblr-bg-forms: #101317;
+    --tblr-border-color: #2b3139;
+    --tblr-primary-lt: #14294a;
+    --tblr-primary-lt-rgb: 20, 41, 74;
+    --tblr-blue-lt: #14294a;
+    --tblr-blue-lt-rgb: 20, 41, 74;
+    --tblr-link-color: #6aa9ff;
+    --tblr-link-color-rgb: 106, 169, 255;
+    --tblr-link-hover-color: #93c1ff;
+    --tblr-link-hover-color-rgb: 147, 193, 255;
 }
 
 body {
@@ -62,15 +87,18 @@ body {
 
 /* Sidebar */
 aside.navbar-vertical {
-    --tblr-navbar-border-color: var(--v-side);
-    --tblr-navbar-active-bg: var(--tblr-primary);
+    --tblr-navbar-border-color: var(--v-side-line);
+    --tblr-navbar-active-bg: var(--v-side-active);
     background: var(--v-side);
     scrollbar-color: var(--v-side-line) transparent;
     scrollbar-width: thin;
 }
 
 aside.navbar-vertical .navbar-brand a {
-    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: .625rem;
+    color: var(--v-side-ink-strong);
     font-size: 1.125rem;
     font-weight: 700;
     text-decoration: none;
@@ -96,19 +124,23 @@ aside.navbar-vertical .nav-link:hover,
 aside.navbar-vertical .dropdown-item:hover,
 aside.navbar-vertical .dropdown-item:focus {
     background: var(--v-side-raised);
-    color: #fff;
+    color: var(--v-side-ink-strong);
 }
 
 aside.navbar-vertical .nav-item.active > .nav-link,
 aside.navbar-vertical .nav-item.active > .nav-link .nav-link-icon {
-    color: #fff;
+    color: var(--v-side-ink-strong);
     font-weight: 600;
 }
 
 aside.navbar-vertical .nav-item.active > .nav-link:not(.dropdown-toggle),
-aside.navbar-vertical .dropdown-item.active {
-    background: var(--tblr-primary);
-    color: #fff;
+aside.navbar-vertical.navbar-expand-lg .navbar-collapse .dropdown-menu .dropdown-item.active {
+    background: var(--v-side-active);
+    color: var(--v-side-active-ink);
+}
+
+aside.navbar-vertical .nav-item.active > .nav-link:not(.dropdown-toggle) .nav-link-icon {
+    color: var(--v-side-active-ink);
 }
 
 aside.navbar-vertical .nav-item.active::after {
@@ -119,10 +151,9 @@ aside.navbar-vertical .nav-item.active::after {
     aside.navbar-vertical.navbar-expand-lg .navbar-brand {
         justify-content: flex-start;
         text-align: start;
-        min-height: 3.5rem;
+        min-height: 4rem;
         margin: 0;
-        padding: .75rem 1.375rem;
-        border-bottom: 1px solid var(--v-side-line);
+        padding: .75rem 1.125rem;
     }
 
     aside.navbar-vertical .navbar-collapse .nav-item {
@@ -152,7 +183,7 @@ aside.navbar-vertical .nav-item.active::after {
 
 /* Cards and stat widgets */
 .card {
-    --tblr-card-border-radius: 8px;
+    --tblr-card-border-radius: 12px;
     box-shadow: none !important;
 }
 
@@ -172,20 +203,34 @@ aside.navbar-vertical .nav-item.active::after {
 .stat-value {
     font-size: 1.75rem;
     font-weight: 700;
-    line-height: 1.2;
-    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
     color: var(--tblr-body-color);
 }
 
-/* One solid colour for every tile: the icon says what it is */
-.stat-icon {
-    background: var(--tblr-primary) !important;
-    border-radius: 8px;
-    font-size: 1.25rem;
+.stat-card .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    padding: 1rem 1.125rem;
 }
 
-.stat-card .row {
-    align-items: flex-start !important;
+.stat-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: .5rem;
+}
+
+.stat-icon {
+    flex-shrink: 0;
+    font-size: 1.125rem;
+    line-height: 1.25rem;
+    color: var(--tblr-link-color);
+}
+
+/* Numbers line up along the bottom when a label wraps */
+.stat-card .stat-value {
+    margin-top: auto;
 }
 
 a:has(> .stat-card) {
@@ -212,7 +257,7 @@ table.dataTable > thead > tr > th {
 }
 
 table.dataTable > tbody > tr.selected > * {
-    background: #0d7680 !important;
+    background: var(--tblr-primary) !important;
     box-shadow: none !important;
 }
 
@@ -231,7 +276,7 @@ table.dataTable > tbody > tr.selected > * {
 }
 
 aside.navbar-vertical :is(a, button):focus-visible {
-    outline-color: #fff;
+    outline-color: var(--tblr-primary);
     outline-offset: -2px;
 }
 
@@ -267,7 +312,7 @@ div.dt-container .dt-length select {
 }
 
 .modern-header {
-    background: var(--v-side) !important;
+    background: var(--v-panel) !important;
     box-shadow: none;
 }
 
@@ -297,7 +342,7 @@ div.dt-container .dt-length select {
     min-height: 100vh;
     padding: clamp(2rem, 5vw, 5rem);
     color: #fff;
-    background: var(--v-side);
+    background: var(--v-panel);
 }
 
 .login-panel strong {
@@ -311,7 +356,7 @@ div.dt-container .dt-length select {
     max-width: 44ch;
     margin: 1rem 0 0;
     font-size: 1.0625rem;
-    color: var(--v-side-ink);
+    color: var(--v-panel-ink);
 }
 
 /* The sidebar already shows the name */
@@ -320,9 +365,9 @@ aside.navbar-vertical ~ header.navbar .navbar-brand {
 }
 
 body[data-bs-theme="dark"] .btn-outline-primary:not(:hover, :active, .active) {
-    --tblr-btn-color: #5dbcc5;
-    --tblr-btn-border-color: #5dbcc5;
-    color: #5dbcc5;
+    --tblr-btn-color: #6aa9ff;
+    --tblr-btn-border-color: #6aa9ff;
+    color: #6aa9ff;
 }
 
 body[data-bs-theme="dark"] .select2-container--bootstrap-5 .select2-selection {
@@ -335,4 +380,215 @@ body[data-bs-theme="dark"] > .page > header.navbar .nav-link {
 
 .border-primary {
     border-color: var(--tblr-primary) !important;
+}
+
+/* Brand tile */
+.brand-mark {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 8px;
+    background: var(--tblr-primary);
+    color: #fff;
+    font-size: 1.125rem;
+}
+
+/* Signed-in user, kept at the foot of the sidebar */
+.sidebar-user {
+    display: none;
+}
+
+@media (min-width: 992px) {
+    aside.navbar-vertical.navbar-expand-lg > .container-fluid {
+        min-height: 100%;
+    }
+
+    .sidebar-user {
+        display: block;
+        position: sticky;
+        bottom: 0;
+        z-index: 2;
+        margin-top: auto;
+        padding: .625rem;
+        background: var(--v-side);
+        border-top: 1px solid var(--v-side-line);
+    }
+
+    aside.navbar-vertical .sidebar-user .nav-link {
+        align-items: center;
+        padding: .5rem !important;
+        border-radius: 8px;
+        color: var(--v-side-ink-strong) !important;
+    }
+
+    .sidebar-user .dropdown-menu {
+        width: 100%;
+    }
+}
+
+/* Top bar */
+.page > header.navbar {
+    min-height: 4rem;
+    background: var(--tblr-bg-surface);
+    border-bottom: 1px solid var(--tblr-border-color);
+    box-shadow: none;
+}
+
+.topbar-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: var(--v-button);
+    color: var(--tblr-body-color);
+    font-size: 1.125rem;
+}
+
+.theme-toggle:hover {
+    background: var(--v-button-hover);
+}
+
+/* Dashboard */
+.dash-heading {
+    margin: 0 0 .75rem;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.source-row {
+    display: grid;
+    grid-template-columns: minmax(0, 7rem) 1fr auto;
+    align-items: center;
+    gap: .75rem;
+    padding: .625rem 0;
+    color: inherit;
+}
+
+.source-row:hover {
+    color: var(--tblr-link-color);
+    text-decoration: none;
+}
+
+.source-bar {
+    height: 12px;
+    background: var(--tblr-bg-surface-secondary);
+    border-radius: 0 4px 4px 0;
+}
+
+.source-bar > span {
+    display: block;
+    height: 100%;
+    border-radius: 0 4px 4px 0;
+    background: var(--v-mark);
+}
+
+.source-count {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Charts follow the theme without being redrawn */
+.apexcharts-text {
+    fill: var(--tblr-secondary) !important;
+}
+
+.apexcharts-gridline {
+    stroke: var(--tblr-border-color) !important;
+}
+
+._spinner_loader {
+    border-color: var(--tblr-primary);
+}
+
+/* Card headings that share a line with a select */
+.card-title .mb-3,
+.card-title + div .mb-3,
+.card-title + .mb-3 {
+    margin-bottom: 0 !important;
+}
+
+/* Dark: controls need a visible edge and arrow */
+body[data-bs-theme="dark"] .form-check-input:not(:checked, :indeterminate) {
+    border: 1px solid #5b6b7c;
+}
+
+body[data-bs-theme="dark"] .select2-container--bootstrap-5 .select2-selection--single {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2396a4b4' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+
+/* Dark: Bootstrap's fixed light and dark helpers */
+body[data-bs-theme="dark"] .text-dark:not(.bg-white, .bg-warning) {
+    color: var(--tblr-body-color) !important;
+}
+
+body[data-bs-theme="dark"] .bg-light {
+    background-color: var(--tblr-bg-surface-secondary) !important;
+}
+
+aside.navbar-vertical > .container-fluid > .navbar-nav {
+    align-items: center;
+}
+
+/* Submenu links, over Tabler's own menu colours */
+aside.navbar-vertical.navbar-expand-lg .navbar-collapse .dropdown-menu .dropdown-item:not(.active, :hover, :focus) {
+    color: var(--v-side-ink);
+}
+
+aside.navbar-vertical.navbar-expand-lg .navbar-collapse .dropdown-menu .dropdown-item.active {
+    color: var(--v-side-active-ink) !important;
+    font-weight: 600;
+}
+
+/* Horizontal menu: wrap instead of running off the page */
+header .navbar-collapse > .navbar .navbar-nav {
+    flex-wrap: wrap;
+}
+
+header .navbar-collapse > .navbar > .container-xl {
+    justify-content: flex-end;
+}
+
+/* Solid pass: filled blocks, no outlines */
+.stat-card.is-lead {
+    background: var(--tblr-primary);
+    border-color: var(--tblr-primary);
+}
+
+.stat-card.is-lead :is(.stat-label, .stat-value, .stat-icon) {
+    color: #fff;
+}
+
+a:hover > .stat-card.is-lead {
+    background: var(--tblr-primary-darken);
+}
+
+/* Page actions: one blue button, the rest solid neutral */
+.page-header .btn[class*="btn-outline-"],
+.page-header .btn.data-filter-btn {
+    border-color: transparent !important;
+    background: var(--v-button) !important;
+    color: var(--tblr-body-color) !important;
+    box-shadow: none;
+}
+
+.page-header .btn[class*="btn-outline-"]:hover,
+.page-header .btn.data-filter-btn:hover {
+    background: var(--v-button-hover) !important;
+}
+
+#scam-count-chart .apexcharts-bar-area {
+    fill: var(--v-mark) !important;
 }

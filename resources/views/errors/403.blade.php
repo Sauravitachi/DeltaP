@@ -41,7 +41,7 @@
             border-radius: 5px;
             width: 55px;
             height: 45px;
-            background-color: #0b3b42;
+            background-color: #0d1620;
             animation: dip 1s;
             animation-delay: 1.5s;
         }
@@ -50,7 +50,7 @@
         .lock::after {
             content: "";
             position: absolute;
-            border-left: 5px solid #0b3b42;
+            border-left: 5px solid #0d1620;
             height: 20px;
             width: 15px;
             left: calc(50% - 12.5px);
@@ -58,7 +58,7 @@
 
         .lock::before {
             top: -30px;
-            border: 5px solid #0b3b42;
+            border: 5px solid #0d1620;
             border-bottom-color: transparent;
             border-radius: 15px 15px 0 0;
             height: 30px;
@@ -122,7 +122,7 @@
         .button-group button {
             padding: 10px 20px;
             border: none;
-            background-color: #0b3b42;
+            background-color: #0d1620;
             color: #fff;
             cursor: pointer;
             border-radius: 5px;
@@ -136,7 +136,7 @@
         }
 
         .button-group button:hover {
-            background-color: #0d7680;
+            background-color: #1668dc;
         }
 
         .button-group svg {

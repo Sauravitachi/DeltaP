@@ -26,7 +26,7 @@ class EmployeeController extends \App\Foundation\Controller
     {
         return [
             permit(Permission::HR_EMPLOYEE_MANAGE),
-            // Logins are shared by all companies, so only company managers can link them
+            // Linking a login gives access, so only senior admins can do it
             permit(Permission::COMPANY_MANAGE, only: ['import']),
         ];
     }
@@ -45,7 +45,6 @@ class EmployeeController extends \App\Foundation\Controller
             ->withQueryString();
 
         return view('admin.hr.employees', [
-            'company' => CurrentCompany::get(),
             'employees' => $employees,
             'search' => $search,
             'status' => $status,
@@ -133,7 +132,7 @@ class EmployeeController extends \App\Foundation\Controller
             throw new HrException('You cannot mark yourself as left.');
         }
         if ($user?->can(Permission::COMPANY_MANAGE->value) && ! $this->canLink($request)) {
-            throw new HrException('Only a company manager can do this for another company manager.');
+            throw new HrException('You cannot do this for a senior admin.');
         }
 
         DB::transaction(function () use ($employee, $user, $data): void {

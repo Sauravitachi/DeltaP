@@ -95,9 +95,7 @@
 </head>
 
 
-<body class="layout-fluid">
-
-    <script src="{{ asset('assets/theme/js/demo-theme.min.js') }}"></script>
+<body class="layout-fluid" @if ($user->preferencesMap->get(PreferenceKey::THEME->value) === 'dark') data-bs-theme="dark" @endif>
 
     <input type="text" style="display:none">
 
@@ -121,7 +119,12 @@
 
         <div class="page-wrapper">
 
-            <div class="page-header d-print-none">
+            {{-- On wide screens the title is in the top bar, so a page with nothing else here skips this row --}}
+            <div @class([
+                'page-header d-print-none',
+                'd-lg-none' => $user->preferencesMap->get(PreferenceKey::MENU_LAYOUT->value, 'vertical') === 'vertical'
+                    && blank($breadcrumbs ?? null) && blank($buttons ?? null) && blank($filters ?? null),
+            ])>
                 <div class="container-xl">
 
                     <div class="row g-2 align-items-center">
@@ -133,7 +136,7 @@
                                 <div>
                                     {!! $breadcrumbs ?? '' !!}
                                     @isset($pageTitle)
-                                        <h2 class="page-title mt-2">
+                                        <h2 @class(['page-title mt-2', 'd-lg-none' => $user->preferencesMap->get(PreferenceKey::MENU_LAYOUT->value, 'vertical') === 'vertical'])>
                                             {{ $pageTitle }}
                                         </h2>
                                     @endisset
@@ -218,7 +221,7 @@
     <script type="text/javascript" src="{{ asset('vendor/jsvalidation/js/jsvalidation.js') }}"></script>
     <script type="text/javascript" src="{{ asset('assets/common/plugins/notyf/notyf.min.js') }}"></script>
     <script type="text/javascript" src="{{ asset('assets/common/js/script.js') . "?v={$assetsVersion}" }}"></script>
-    <script type="text/javascript" src="{{ asset('assets/theme/script.js') . "?v={$assetsVersion}" }}"></script>
+    <script type="text/javascript" src="{{ asset('assets/theme/script.js') . '?v=' . @filemtime(public_path('assets/theme/script.js')) }}"></script>
     <script type="text/javascript" src="{{ asset('assets/theme/prefs.js') }}"></script>
 
     @stack('script')
@@ -229,7 +232,12 @@
 
     @include('admin.layouts.components.calls')
 
+    @can(App\Constants\Permission::ASSISTANT_USE->value)
+        @include('admin.layouts.components.assistant')
+    @endcan
+
     <script>
+        window.themePreferenceUrl = @js(route('admin.preferences.theme'));
         window.preferences = @json(auth()->user()->preferencesMap);
     </script>
 

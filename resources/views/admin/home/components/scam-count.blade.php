@@ -1,19 +1,19 @@
-<div class="card">
+<div class="card h-100">
     <div class="card-body">
-        <div class="d-flex align-items-center justify-content-between">
-            <div class="fs-3 subheader">Total Cases</div>
+        <div class="d-flex align-items-center justify-content-between gap-3">
+            <h3 class="card-title mb-0">Cases Overview</h3>
             <x-admin.select class="select2" id="case-count-date-select" :options="[10 => 'Last 10 Days', 30 => 'Last 30 Days', 90 => 'Last 90 Days']" selected="30" />
         </div>
-        <div id="scam-count-chart-container" style="height: 170px;">
+        <div id="scam-count-chart-container" style="height: 300px;">
 
         </div>
     </div>
 </div>
 <div style="display: none;" id="scam-count-chart-container-template">
     <div class="d-flex align-items-baseline">
-        <div class="h1 mb-0 me-2 main-count"></div>
+        <div class="stat-value main-count"></div>
     </div>
-    <div id="scam-count-chart" class="rounded-bottom chart-sm mt-3"></div>
+    <div id="scam-count-chart" class="mt-2" role="img" aria-label="Cases created per day"></div>
 </div>
 @push('script')
 <script>
@@ -36,7 +36,7 @@
     
             const containerHtml = $('#scam-count-chart-container-template').html();
             
-            SCAM_COUNT_CHART.$container.css('height', '170px');
+            SCAM_COUNT_CHART.$container.css('height', '300px');
             SCAM_COUNT_CHART.$container.html(Loader.centerSpinnerLoader('Loading chart'));
 
             let data = await DASHBOARD.ajax('case-chart', { last_x_days: lastXDays });
@@ -65,23 +65,25 @@
                 chart: {
                     type: "bar",
                     fontFamily: "inherit",
-                    height: 120,
-                    sparkline: {
-                    enabled: true,
-                    },
+                    height: 260,
+                    toolbar: { show: false },
+                    zoom: { enabled: false },
                     animations: {
                     enabled: false,
                     },
                 },
                 plotOptions: {
                     bar: {
-                    columnWidth: "50%",
+                        columnWidth: lastXDays > 10 ? "70%" : "24px",
+                        borderRadius: lastXDays > 30 ? 1 : 4,
+                        borderRadiusApplication: "end",
                     },
                 },
                 dataLabels: {
                     enabled: false,
                 },
                 fill: {
+                    type: "solid",
                     opacity: 1,
                 },
                 series: [
@@ -99,7 +101,7 @@
                     }
                 },
                 grid: {
-                    strokeDashArray: 4,
+                    strokeDashArray: 0,
                 },
                 xaxis: {
                     labels: {
@@ -114,7 +116,10 @@
                     type: "datetime",
                 },
                 yaxis: {
+                    min: 0,
+                    forceNiceScale: true,
                     labels: {
+                    formatter: (value) => Math.round(value),
                     padding: 4,
                     },
                 },

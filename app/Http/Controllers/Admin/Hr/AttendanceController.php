@@ -26,6 +26,7 @@ class AttendanceController extends \App\Foundation\Controller
     {
         $filters = $request->validate(['month' => ['nullable', 'date_format:Y-m'], 'department_id' => ['nullable', 'integer']]);
         $company = CurrentCompany::get();
+        $today = now($company->timezone)->toDateString();
         $month = $filters['month'] ?? now($company->timezone)->format('Y-m');
         $first = CarbonImmutable::createFromFormat('!Y-m', $month);
 
@@ -44,7 +45,8 @@ class AttendanceController extends \App\Foundation\Controller
             'employees' => $employees,
             'rows' => $this->service->register($employees->getCollection(), $month),
             'people' => Employee::whereNull('left_on')->orderBy('name')->pluck('name', 'id'),
-            'today' => now($company->timezone)->toDateString(),
+            'today' => $today,
+            'day' => $this->service->day($today),
         ]);
     }
 

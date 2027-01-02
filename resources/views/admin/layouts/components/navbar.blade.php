@@ -47,6 +47,8 @@
                     @include('admin.layouts.components.notifications')
                 @endcanany
 
+                @include('admin.layouts.components.theme-toggle', ['class' => 'me-3'])
+
                 @include('admin.layouts.components.profile-dropdown')
 
             </div>

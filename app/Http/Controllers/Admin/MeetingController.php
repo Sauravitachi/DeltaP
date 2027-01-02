@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Constants\Permission;
 use App\Http\Requests\Admin\MeetingRequest;
 use App\Models\Call;
 use App\Models\User;
+use App\Models\Work\Client;
 use App\Services\CallService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -20,7 +22,7 @@ class MeetingController extends \App\Foundation\Controller
 
         $meetings = Call::where('kind', 'meeting')
             ->whereHas('participants', fn ($q) => $q->where('user_id', $user->id))
-            ->with(['host', 'participants.user'])
+            ->with(['host', 'participants.user', 'client'])
             ->latest('scheduled_at')
             ->limit(100)
             ->get();
@@ -30,6 +32,7 @@ class MeetingController extends \App\Foundation\Controller
         return view('admin.meetings.index', [
             'upcoming' => $upcoming->sortBy('scheduled_at'),
             'past' => $past->take(20),
+            'clients' => $user->can(Permission::CLIENT_MANAGE->value) ? Client::where('is_active', true)->orderBy('name')->pluck('name', 'id') : collect(),
             'users' => User::where('status', true)->whereKeyNot($user->id)->orderBy('name')->get(['id', 'name']),
         ]);
     }

@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin\Hr;
 use App\Constants\Permission;
 use App\Models\Hr\Leave;
 use App\Services\ActivityLogService;
-use App\Services\Hr\CurrentCompany;
 use App\Services\Hr\LeaveService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -25,7 +24,6 @@ class LeaveController extends \App\Foundation\Controller
         $with = ['employee.manager', 'type', 'decider'];
 
         return view('admin.hr.leaves', [
-            'company' => CurrentCompany::get(),
             'service' => $this->service,
             'pending' => Leave::with($with)->where('status', 'pending')->orderBy('starts_on')->get(),
             'others' => Leave::with($with)->where('status', '!=', 'pending')->latest('starts_on')->paginate(25),

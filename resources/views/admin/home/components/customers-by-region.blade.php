@@ -1,9 +1,6 @@
-<div class="card">
+<div class="card h-100">
     <div class="card-body">
-        <h4 class="card-title fs-2 fw-normal mb-4">
-            <i class="ti ti-map me-2"></i>
-            Customers By Region
-        </h4>
+        <h3 class="card-title">Customers By Region</h3>
         <div class="ratio ratio-21x9">
             <div>
                 <div id="map-world" class="w-100 h-100"></div>
@@ -30,22 +27,23 @@
             );
 
 
-            const map = new jsVectorMap({
+            // Low counts sit nearest the card colour, high counts stand out, in either theme
+            const drawMap = () => new jsVectorMap({
                 selector: "#map-world",
                 map: "world",
                 backgroundColor: "transparent",
                 regionStyle: {
                     initial: {
-                        fill: tabler.getColor("body-bg"),
-                        stroke: tabler.getColor("border-color"),
-                        strokeWidth: 2,
+                        fill: "var(--tblr-bg-surface-secondary)",
+                        stroke: "var(--tblr-border-color)",
+                        strokeWidth: 1,
                     },
                 },
                 zoomOnScroll: false,
                 zoomButtons: false,
                 // -------- Series --------
                 visualizeData: {
-                    scale: ['#cfe5e7', tabler.getColor("primary")],
+                    scale: document.body.dataset.bsTheme === "dark" ? ["#1e4a8a", "#7db4ff"] : ["#8fbcf7", "#0e479d"],
                     values: values,
                 },
                 onRegionTooltipShow: function (event, tooltip, code) {
@@ -53,13 +51,22 @@
                     tooltip.text(`${tooltip.text()} — ${value} customers`);
                 },
             });
-        
-        
-        
-        
-            window.addEventListener("resize", () => {
-                map.updateSize();
-            });
+
+            let map = drawMap();
+            let redrawTimer;
+
+            // The library keeps its old zoom when resized, so the map is drawn afresh
+            const redraw = () => {
+                clearTimeout(redrawTimer);
+                redrawTimer = setTimeout(() => {
+                    map.destroy();
+                    $("#map-world").empty();
+                    map = drawMap();
+                }, 150);
+            };
+
+            window.addEventListener("resize", redraw);
+            document.addEventListener("panel:theme", redraw);
         });
         
     </script>

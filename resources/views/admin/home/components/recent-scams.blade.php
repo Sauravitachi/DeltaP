@@ -1,16 +1,12 @@
-<div class="card">
+<div class="card h-100">
     <div class="card-header d-flex justify-content-between align-items-center">
-        <h4 class="card-title fs-2 fw-normal">
-            <i class="ti ti-clock-hour-2 me-2"></i>
-            Recent cases
-        </h4>
+        <h3 class="card-title">Recent cases</h3>
         <a href="{{ route('admin.scams.index') }}">
-            <i class="ti ti-link"></i>
-            Show All
+            View all
         </a>
     </div>
     <div class="card-table table-responsive">
-        <table class="table table-vcenter">
+        <table class="table table-vcenter mb-0">
             <thead>
                 <tr>
                     <th>#</th>

@@ -1,91 +1,38 @@
-<div class="card">
-  <div class="card-body">
-    <h4 class="card-title fs-2 fw-normal mb-4">
-        <i class="ti ti-location-pin me-2"></i>
-        Cases by source
-    </h4>
-      <div id="scams-by-source-pie-chart" style="height: 320px;"></div>
-  </div>
+<div class="card h-100">
+    <div class="card-body">
+        <h3 class="card-title">Cases by source</h3>
+        <div id="scams-by-source" style="min-height: 220px;"></div>
+    </div>
 </div>
 
 @push('script')
-  <script>
-    document.addEventListener("DOMContentLoaded", async function () {
+    <script>
+        document.addEventListener("DOMContentLoaded", async function() {
 
-      $chart = $('#scams-by-source-pie-chart');
+            const $list = $('#scams-by-source');
+            const scamsIndexUrl = @js(route('admin.scams.index', ['scam_source' => '_source_id_']));
 
-      $chart.html(Loader.centerSpinnerLoader('Loading chart'));
-      let data = await DASHBOARD.ajax('scams-by-source');
-      $chart.empty();
+            $list.html(Loader.centerSpinnerLoader('Loading sources'));
+            const data = await DASHBOARD.ajax('scams-by-source') ?? [];
+            $list.empty();
 
-      const scamsIndexUrl = @js(route('admin.scams.index', ['scam_source' => '_source_id_']));
+            if (!data.length) {
+                $list.append($('<p class="text-secondary mb-0">').text('No cases with a source yet.'));
+                return;
+            }
 
-      // Sort by count descending and get top 4
-      const topSources = data.sort((a, b) => b.count - a.count).slice(0, 4);
+            const topSources = data.sort((a, b) => b.count - a.count).slice(0, 6);
+            const highest = topSources[0].count;
 
-      // Prepare series and labels
-      const series = [];
-      const labels = [];
-      const colors = [];
-
-      topSources.forEach(source => {
-        series.push(source.count);
-        labels.push(source.title);
-        colors.push(source.indicator_color || getRandomColor());
-      });
-
-      window.ApexCharts &&
-        new ApexCharts(document.getElementById("scams-by-source-pie-chart"), {
-          chart: {
-            type: "donut",
-            fontFamily: "inherit",
-            height: 350,
-            sparkline: {
-              enabled: true,
-            },
-            animations: {
-              enabled: false,
-            },
-            events: {
-              dataPointSelection: function (event, chartContext, config) {
-                const selectedIndex = config.dataPointIndex;
-                const selectedSource = topSources[selectedIndex];
-                if (selectedSource) {
-                  const url = scamsIndexUrl.replace('_source_id_', selectedSource.id);
-                  redirect(url);
-                }
-              },
-            },
-          },
-          fill: {
-            opacity: 1,
-          },
-          series: series,
-          labels: labels,
-          tooltip: {
-            theme: "dark",
-            fillSeriesColor: false,
-          },
-          grid: {
-            strokeDashArray: 4,
-          },
-          colors: colors,
-          legend: {
-            show: true,
-            position: "bottom",
-            offsetY: 12,
-            markers: {
-              width: 10,
-              height: 10,
-              radius: 100,
-            },
-            itemMargin: {
-              horizontal: 8,
-              vertical: 8,
-            },
-          },
-        }).render();
-
-    });
-  </script>
+            // Bars are measured against the busiest source
+            topSources.forEach(source => {
+                $('<a class="source-row">')
+                    .attr('href', scamsIndexUrl.replace('_source_id_', source.id))
+                    .append($('<span class="text-truncate">').text(source.title).attr('title', source.title))
+                    .append($('<span class="source-bar">').append($('<span>').css('width', `${source.count / highest * 100}%`)))
+                    .append($('<span class="source-count">').text(source.count))
+                    .appendTo($list);
+            });
+        });
+    </script>
 @endpush

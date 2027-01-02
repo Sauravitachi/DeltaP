@@ -16,6 +16,20 @@ class AdminSidebar extends Sidebar
         $this->add('chat', 'Chat Window', 'ti ti-message', route('admin.chat'));
         $this->add('meetings', 'Meetings', 'ti ti-calendar-event', route('admin.meetings.index'));
 
+        // Work
+        $this->add('checklist', 'My Checklist', 'ti ti-checklist', route('admin.checklist.index'));
+
+        foreach ([
+            ['team', 'Employee Management', 'ti ti-clipboard-check', 'admin.team.index', [Permission::CHECKLIST_MANAGE->value]],
+            ['pipeline', 'Sales Pipeline', 'ti ti-filter', 'admin.pipeline.index', [Permission::DEAL_MANAGE->value, Permission::DEAL_MANAGE_SELF->value]],
+            ['clients', 'Clients', 'ti ti-building', 'admin.clients.index', [Permission::CLIENT_MANAGE->value]],
+            ['projects', 'Projects', 'ti ti-folder', 'admin.projects.index', [Permission::PROJECT_MANAGE->value]],
+        ] as [$name, $title, $icon, $route, $permissions]) {
+            if ($this->user->canAny($permissions)) {
+                $this->add($name, $title, $icon, route($route));
+            }
+        }
+
         // HRMS
         $this->add(name: 'hrms', title: 'HRMS', icon: 'ti ti-id-badge-2', url: null);
         $this->addSubmenu(title: 'My HR', url: route('admin.hr.my.index'));
@@ -25,7 +39,6 @@ class AdminSidebar extends Sidebar
             ['Attendance', 'admin.hr.attendance.index', Permission::HR_ATTENDANCE_MANAGE],
             ['Leave', 'admin.hr.leaves.index', Permission::HR_LEAVE_MANAGE],
             ['HR Setup', 'admin.hr.setup.index', Permission::HR_SETUP_MANAGE],
-            ['Companies', 'admin.hr.companies.index', Permission::COMPANY_MANAGE],
         ] as [$title, $route, $permission]) {
             if ($this->user->can($permission->value)) {
                 $this->addSubmenu(title: $title, url: route($route));

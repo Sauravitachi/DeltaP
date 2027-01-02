@@ -1,8 +1,9 @@
-<div class="nav-item dropdown">
+@php $inSidebar ??= false; @endphp
+<div class="nav-item {{ $inSidebar ? 'dropup' : 'dropdown' }}">
     <a href="#" class="nav-link d-flex lh-1 text-reset p-0" data-bs-toggle="dropdown" aria-label="Open user menu">
         <span class="avatar avatar-sm avatar-rounded"
             style="background-image: url({{ auth()->user()->profile_avatar }})"></span>
-        <div class="d-none d-xl-block ps-2">
+        <div class="{{ $inSidebar ? 'text-truncate' : 'd-none d-xl-block' }} ps-2">
             <div>
                 {{ auth()->user()->name }}
             </div>
@@ -11,7 +12,7 @@
             @endif
         </div>
     </a>
-    <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+    <div class="dropdown-menu {{ $inSidebar ? '' : 'dropdown-menu-end dropdown-menu-arrow' }}">
         <a href="#" class="dropdown-item">Status</a>
         <a href="{{ route('admin.profile.index') }}" class="dropdown-item">Profile</a>
         <a href="#" class="dropdown-item">Feedback</a>

@@ -127,6 +127,12 @@ Bc::for('admin.settings.chatbot.leads', function (BreadcrumbTrail $trail): void 
     $trail->push('Chatbot Leads', route('admin.settings.chatbot.leads'));
 });
 
+Bc::for('admin.clients.show', function (BreadcrumbTrail $trail, string $name): void {
+    $trail->parent('admin.dashboard');
+    $trail->push('Clients', route('admin.clients.index'));
+    $trail->push($name);
+});
+
 Bc::for('admin.meetings.index', function (BreadcrumbTrail $trail): void {
     $trail->parent('admin.dashboard');
     $trail->push('Meetings', route('admin.meetings.index'));

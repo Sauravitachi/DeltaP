@@ -203,4 +203,12 @@ enum Permission: string
     case HR_EMPLOYEE_MANAGE = 'hr_employee:manage';
     case HR_ATTENDANCE_MANAGE = 'hr_attendance:manage';
     case HR_LEAVE_MANAGE = 'hr_leave:manage';
+
+    // Work
+    case CHECKLIST_MANAGE = 'checklist:manage';
+    case DEAL_MANAGE = 'deal:manage';
+    case DEAL_MANAGE_SELF = 'deal_self:manage';
+    case CLIENT_MANAGE = 'client:manage';
+    case PROJECT_MANAGE = 'project:manage';
+    case ASSISTANT_USE = 'assistant:use';
 }

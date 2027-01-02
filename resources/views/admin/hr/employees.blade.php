@@ -1,7 +1,7 @@
 @use(Diglactic\Breadcrumbs\Breadcrumbs)
 
 @extends('admin.layouts.app', [
-    'pageTitle' => "Employees: {$company->name}",
+    'pageTitle' => 'Employees',
     'breadcrumbs' => Breadcrumbs::render('admin.hr', 'Employees'),
     'buttons' => [['label' => 'Add employee', 'icon' => 'ti ti-plus', 'url' => route('admin.hr.employees.create')]],
 ])
@@ -53,7 +53,7 @@
     @if ($logins->isNotEmpty())
         <form class="card mt-3" method="POST" action="{{ route('admin.hr.employees.import') }}">
             @csrf
-            <div class="card-header"><h3 class="card-title">Add existing staff logins to {{ $company->name }}</h3></div>
+            <div class="card-header"><h3 class="card-title">Add existing staff logins</h3></div>
             <div class="card-body row g-2">
                 <div class="col-md-8">
                     <label class="form-label required" for="users">Staff</label>

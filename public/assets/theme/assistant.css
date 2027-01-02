@@ -1,0 +1,108 @@
+/* Voice assistant. The glow shows its state: cyan when ready, listening or speaking, orange when working. */
+.va, .va-launch { --glow: #19b8ff; --glow-soft: rgba(25, 184, 255, .45); }
+.va[data-state="thinking"] { --glow: #ffb03a; --glow-soft: rgba(255, 176, 58, .45); }
+
+.va-launch { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 1020; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; padding: 0; border: 2px solid var(--glow); border-radius: 50%; background: #04122f; }
+.va-launch span { width: 1.25rem; height: 1.25rem; border-radius: 50%; background: radial-gradient(#fff, var(--glow) 60%); box-shadow: 0 0 14px 4px var(--glow-soft); }
+
+/* Below the incoming call box (10000), above everything else */
+.va { position: fixed; inset: 0; z-index: 9990; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr); gap: 1rem; padding: 1rem 1.5rem; overflow: hidden; color: #e9f6ff; background: linear-gradient(rgba(80, 170, 255, .05) 1px, transparent 1px) 0 0 / 100% 40px, linear-gradient(90deg, rgba(80, 170, 255, .05) 1px, transparent 1px) 0 0 / 40px 100%, radial-gradient(ellipse at 50% 42%, #0648a8 0, #042a6c 38%, #03112c 75%, #020a1c); }
+.va[hidden], .va [hidden] { display: none !important; }
+.va button { color: inherit; }
+.va :is(button, input, a):focus-visible { outline: 2px solid #8fe0ff; outline-offset: 2px; }
+.va-dim { color: #9cc4e6; }
+
+.va-top { grid-column: 1 / -1; display: flex; align-items: center; gap: .5rem; }
+.va-top strong { margin-right: auto; color: #7fd8ff; font-size: 1.125rem; }
+.va-top time { margin-right: .5rem; color: #9cd5f5; font-variant-numeric: tabular-nums; }
+.va-top button { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border: 1px solid #1f78b8; border-radius: 8px; background: rgba(8, 50, 110, .6); font-size: 1.125rem; }
+.va-top button:is([aria-pressed="true"], [aria-expanded="true"]) { background: #1f78b8; }
+
+.va-log { align-self: start; max-height: 100%; overflow-y: auto; }
+.va-log p { margin: 0 0 .625rem; overflow-wrap: anywhere; }
+.va-log .is-user { width: fit-content; padding: .5rem .75rem; border: 1px solid #1c5f9c; border-radius: 8px; background: rgba(12, 70, 140, .5); color: #a9defc; }
+
+.va-main { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; text-align: center; }
+.va-orb { position: relative; flex-shrink: 0; width: min(17rem, 38vh); aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: radial-gradient(var(--glow-soft), transparent 62%); }
+.va-orb svg { width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--glow); }
+.va-ticks { stroke-width: 1.2; opacity: .75; }
+.va-ring-a { stroke-width: 4; stroke-linecap: round; stroke-dasharray: 62 9 22 9 44 9; animation: va-turn 24s linear infinite; }
+.va-ring-b { stroke-width: 1.5; stroke-dasharray: 1.5 6; animation: va-turn 40s linear infinite reverse; }
+.va-tri { stroke-width: 1; opacity: .5; animation: va-turn 18s linear infinite; }
+.va-core-ring { stroke: #d8f5ff; stroke-width: 2; }
+.va-core { position: absolute; inset: 39%; border-radius: 50%; background: radial-gradient(#fff, var(--glow) 70%); box-shadow: 0 0 40px 14px var(--glow-soft); }
+.va[data-state="listening"] .va-core { animation: va-pulse 1.1s ease-in-out infinite; }
+.va[data-state="speaking"] .va-core { animation: va-pulse .55s ease-in-out infinite; }
+.va[data-state="thinking"] .va-ring-a { animation-duration: 3s; }
+@keyframes va-turn { to { transform: rotate(360deg); } }
+@keyframes va-pulse { 50% { transform: scale(1.22); } }
+
+.va-state { display: flex; flex-wrap: wrap; justify-content: center; gap: .125rem .75rem; margin: 1rem 0 .5rem; color: #7fd8ff; font-size: .875rem; }
+#va-conversation { color: #5df0b4; }
+.va-line { max-width: 38rem; margin: 0; overflow-y: auto; font-size: 1.25rem; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+
+.va-panels { display: flex; flex-direction: column; gap: .75rem; max-height: 100%; overflow-y: auto; }
+.va-panel { padding: .875rem 1rem; border: 1px solid #1c5f9c; border-radius: 10px; background: rgba(4, 26, 66, .75); }
+.va-panel h2 { display: flex; justify-content: space-between; gap: .5rem; margin: 0 0 .5rem; color: #7fd8ff; font-size: .875rem; font-weight: 600; }
+.va-panel a { color: #a9defc; font-weight: 500; }
+.va-panel ul { margin: 0; padding: 0; list-style: none; }
+.va-panel li { padding: .375rem 0; overflow-wrap: anywhere; }
+.va-panel li b { display: block; font-weight: 600; }
+.va-panel li span { color: #9cc4e6; font-size: .8125rem; }
+.va-panel li .is-good { color: #5df0b4; }
+.va-panel li .is-warn { color: #ffc266; }
+.va-panel li .is-bad { color: #ff9aa5; }
+
+.va-settings { position: absolute; top: 4rem; right: 1.5rem; z-index: 2; width: min(23rem, calc(100vw - 2rem)); max-height: calc(100vh - 6rem); overflow-y: auto; padding: 1.125rem; border: 1px solid #1f78b8; border-radius: 12px; background: #04163a; }
+.va-settings h2 { margin: 0; font-size: 1rem; }
+.va-settings h3 { margin: 1rem 0 .5rem; color: #7fd8ff; font-size: .8125rem; font-weight: 600; }
+.va-choice { display: flex; padding: 3px; border: 1px solid #1c5f9c; border-radius: 10px; }
+.va-choice button { flex: 1; padding: .5rem; border: 0; border-radius: 7px; background: none; font-weight: 600; }
+.va .va-choice .is-on { background: #43d4f5; color: #04122f; }
+.va-voices { display: flex; flex-wrap: wrap; gap: .375rem; margin: .625rem 0; }
+.va-voices button { padding: .1875rem .625rem; border: 1px solid #1c5f9c; border-radius: 99px; background: none; font-size: .8125rem; }
+.va .va-voices .is-on { border-color: #43d4f5; background: #0c5c9c; }
+.va-settings label { display: flex; gap: .75rem; margin-top: 1rem; cursor: pointer; }
+.va-settings label input { flex-shrink: 0; width: 1.125rem; height: 1.125rem; margin-top: .125rem; accent-color: #43d4f5; }
+.va-settings label span { color: #9cc4e6; font-size: .8125rem; }
+.va-settings label b { display: block; color: #e9f6ff; font-size: .875rem; }
+
+.va-foot { grid-column: 1 / -1; width: min(46rem, 100%); margin-inline: auto; }
+.va-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-bottom: .75rem; }
+.va-chips button { padding: .3125rem .75rem; border: 1px solid #1c5f9c; border-radius: 99px; background: rgba(4, 26, 66, .75); font-size: .8125rem; }
+.va-chips button:hover { border-color: #43d4f5; }
+.va-foot form { display: flex; align-items: center; gap: .5rem; padding: .375rem; border: 1px solid #1f78b8; border-radius: 12px; background: rgba(4, 22, 58, .9); }
+.va-foot input { flex: 1; min-width: 0; padding: .5rem; border: 0; background: none; color: #fff; }
+.va-foot input::placeholder { color: #9cc4e6; opacity: 1; }
+.va .va-foot input:focus-visible { outline: 0; }
+.va-foot form:focus-within { border-color: #43d4f5; }
+.va-foot form button { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 0; border-radius: 8px; background: #0c5c9c; font-size: 1.125rem; }
+.va[data-state="listening"] #va-mic { background: #43d4f5; color: #04122f; }
+.va-keys { margin: .5rem 0 0; color: #9cc4e6; font-size: .75rem; text-align: center; }
+
+@media (max-width: 991px) {
+    .va { grid-template: auto minmax(0, 1fr) auto auto / minmax(0, 1fr); padding: .75rem 1rem; }
+    .va-log { display: none; }
+    .va-orb { width: min(12rem, 28vh); }
+    .va-line { font-size: 1.0625rem; }
+    .va-panels { max-height: 26vh; }
+    .va-panels:empty, .va-keys { display: none; }
+    .va-chips { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; }
+    .va-chips button { flex-shrink: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .va *, .va-launch * { animation: none !important; }
+}
+
+/* The launcher sits over the end of the footer */
+@media (min-width: 992px) { .page-wrapper > .footer { padding-right: 5rem; } }
+
+/* A change waiting for a yes */
+.va-waiting { border-color: #ffc266; }
+.va-waiting h2 { color: #ffc266; }
+.va-waiting div { display: flex; gap: .5rem; margin-top: .75rem; }
+.va-waiting button { flex: 1; padding: .5rem; border: 1px solid #1f78b8; border-radius: 8px; background: none; font-weight: 600; }
+.va .va-waiting button:first-child { border-color: #43d4f5; background: #43d4f5; color: #04122f; }
+.va-waiting label { display: block; margin-top: .5rem; text-transform: capitalize; }
+.va-waiting input { display: block; width: 100%; margin-top: .25rem; padding: .5rem; border: 1px solid #1f78b8; border-radius: 8px; background: #04122f; color: #fff; }

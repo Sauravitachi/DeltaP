@@ -8,6 +8,7 @@ use App\Models\CallSignal;
 use App\Models\User;
 use App\Notifications\MeetingNotification;
 use App\Notifications\MissedCallNotification;
+use App\Support\StoredNotifications;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
@@ -206,7 +207,7 @@ class CallService extends Service
     }
 
     /**
-     * @param  array{title: string, type: string, scheduled_at: string, duration_minutes: int, participants: array<int>}  $data
+     * @param  array{title: string, type: string, scheduled_at: string, duration_minutes: int, participants: array<int>, client_id?: ?int}  $data
      */
     public function scheduleMeeting(User $host, array $data): Call
     {
@@ -219,19 +220,20 @@ class CallService extends Service
                 'status' => 'scheduled',
                 'title' => $data['title'],
                 'host_id' => $host->id,
+                'client_id' => $data['client_id'] ?? null,
                 // The app changes PHP's time zone at startup, so config('app.timezone') is not what dates are saved in
                 'scheduled_at' => Carbon::parse($data['scheduled_at'])->setTimezone(date_default_timezone_get()),
                 'duration_minutes' => $data['duration_minutes'],
             ]);
 
-            $meeting->participants()->createMany(
-                $guests->push($host)->map(fn (User $user) => ['user_id' => $user->id])
-            );
+            CallParticipant::insert($guests->push($host)->map(fn (User $user): array => [
+                'call_id' => $meeting->id, 'user_id' => $user->id, 'created_at' => now(), 'updated_at' => now(),
+            ])->all());
 
             return $meeting;
         });
 
-        Notification::send($guests->reject(fn (User $user) => $user->is($host)), new MeetingNotification($meeting));
+        StoredNotifications::send($guests->reject(fn (User $user) => $user->is($host)), new MeetingNotification($meeting));
 
         return $meeting;
     }

@@ -4,15 +4,15 @@
 @endphp
 
 <div class="card">
-    <div class="card-body px-5">
-        <h3 class="card-title fs-2  d-flex align-items-center">
-            <span><i class="ti ti-hierarchy me-2"></i> {{ ucfirst($type) }} Status Stats</span>
+    <div class="card-body">
+        <h3 class="card-title d-flex flex-wrap align-items-center gap-2">
+            <span>{{ ucfirst($type) }} Status Stats</span>
             <div class="ms-auto lh-1 d-flex align-items-center gap-3">
                 <x-admin.select class="select2" id="{{ $type }}-status-stats-user-select" :options="$users->pluck('name', 'id')->toArray()" placeholder='Select Assignee' />
                 <x-admin.select class="select2" id="{{ $type }}-status-stats-date-select" :options="[0 => 'Today', 7 => 'Last 7 Days', 30 => 'Last 30 Days', null => 'All Time']" />
             </div>
         </h3>
-        <div id="{{ $type }}-status-scam-count-table-container" style="height: 350px; overflow: auto;"></div>
+        <div id="{{ $type }}-status-scam-count-table-container" style="min-height: 160px; max-height: 350px; overflow: auto;"></div>
     </div>
 </div>
 

@@ -20,6 +20,7 @@ class Call extends Model
         'status',
         'title',
         'host_id',
+        'client_id',
         'scheduled_at',
         'duration_minutes',
         'started_at',
@@ -46,6 +47,11 @@ class Call extends Model
     {
         return $this->belongsTo(User::class, 'host_id')
             ->withDefault(fn (User $user, Call $call) => $user->forceFill(['name' => $call->host_name ?? 'Deleted user']));
+    }
+
+    public function client(): BelongsTo
+    {
+        return $this->belongsTo(Work\Client::class);
     }
 
     public function participants(): HasMany

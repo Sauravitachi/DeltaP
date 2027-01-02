@@ -68,6 +68,17 @@
                         </select>
                         <small class="form-hint">Up to {{ config('calls.max_meeting_participants') }} people, including you.</small>
                     </div>
+                    @if ($clients->isNotEmpty())
+                        <div class="mb-3">
+                            <label class="form-label" for="client_id">Client</label>
+                            <select class="form-select" id="client_id" name="client_id">
+                                <option value="">No client</option>
+                                @foreach ($clients as $id => $name)
+                                    <option value="{{ $id }}" @selected(old('client_id', request('client')) == $id)>{{ $name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    @endif
                     <div class="mb-3">
                         <label class="form-label required" for="local_time">Date and time</label>
                         <input class="form-control" type="datetime-local" id="local_time" name="local_time" required>
@@ -110,6 +121,9 @@
                                         <div class="fw-bold">
                                             <i class="ti {{ $meeting->type === 'video' ? 'ti-video' : 'ti-phone' }} me-1"></i>
                                             {{ $meeting->title }}
+                                            @if ($meeting->client)
+                                                <span class="badge bg-blue-lt ms-1">{{ $meeting->client->name }}</span>
+                                            @endif
                                             @if ($meeting->status === 'cancelled')
                                                 <span class="badge bg-red-lt ms-1">Cancelled</span>
                                             @endif

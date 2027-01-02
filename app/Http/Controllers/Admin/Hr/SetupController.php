@@ -42,7 +42,6 @@ class SetupController extends \App\Foundation\Controller
     public function index(): View
     {
         return view('admin.hr.setup', [
-            'company' => CurrentCompany::get(),
             'lists' => collect(self::TYPES)->map(fn (array $type, string $key) => $type[0]::orderBy($key === 'holidays' ? 'date' : 'name')->get()),
         ]);
     }

@@ -90,22 +90,25 @@ test('every HRMS page opens for the owner and HR, and staff only see their own p
         by($this, $this->asha)->get(route("admin.hr.$page"))->assertForbidden();
     }
 
-    by($this, $this->owner)->get(route('admin.hr.companies.index'))->assertOk()->assertSee('Acme');
-    by($this, $this->hr)->get(route('admin.hr.companies.index'))->assertForbidden();
+    by($this, $this->owner)->get(route('admin.hr.employees.index'))->assertDontSee('Acme')->assertDontSee('Companies');
+    $this->get('/admin/hr/companies')->assertNotFound();
     by($this, $this->hr)->get(route('admin.hr.employees.edit', $this->asha))->assertOk()->assertSee('Asha');
     by($this, $this->asha)->get(route('admin.hr.my.index'))->assertOk()->assertSee('Check in');
     by($this, $this->owner)->get(route('admin.hr.my.index'))->assertOk()->assertSee('not linked');
 });
 
-test('the owner is asked to add a company when there is none, and can then add one', function () {
+test('HR works straight away on an empty system, without adding a company', function () {
     DB::table('hr_employees')->update(['manager_id' => null]);
     foreach (['hr_employees', 'hr_shifts', 'hr_leave_types', 'companies'] as $table) {
         DB::table($table)->delete();
     }
 
-    by($this, $this->owner)->get(route('admin.hr.employees.index'))->assertRedirect(route('admin.hr.companies.index'));
-    $this->post(route('admin.hr.companies.store'), ['name' => 'New Co', 'timezone' => 'Asia/Kolkata'])->assertRedirect(route('admin.hr.setup.index'));
-    $this->get(route('admin.hr.setup.index'))->assertOk()->assertSee('New Co');
+    by($this, $this->owner)->get(route('admin.hr.employees.index'))->assertOk();
+    $this->get(route('admin.hr.attendance.index'))->assertOk();
+    $this->post(route('admin.hr.setup.store', 'departments'), ['name' => 'Sales'])->assertSessionHasNoErrors();
+    $this->post(route('admin.hr.employees.store'), ['name' => 'First', 'joined_on' => '2026-12-01'])->assertSessionHasNoErrors();
+    $this->get(route('admin.hr.employees.index'))->assertSee('First');
+    expect(DB::table('companies')->count())->toBe(1);
 });
 
 test('one company cannot see or change another company\'s records', function () {
@@ -115,7 +118,6 @@ test('one company cannot see or change another company\'s records', function () 
     $this->put(route('admin.hr.setup.update', ['shifts', $this->day->id]), ['name' => 'Hacked'])->assertNotFound();
     $this->delete(route('admin.hr.setup.destroy', ['shifts', $this->night->id]))->assertNotFound();
     $this->post(route('admin.hr.attendance.store'), ['employee_id' => $this->asha->id, 'date' => '2026-12-08', 'status' => 'absent'])->assertNotFound();
-    $this->post(route('admin.hr.companies.switch', $this->acme))->assertForbidden();
 
     // Another company's shift or manager cannot be attached either
     $this->post(route('admin.hr.employees.store'), ['name' => 'X', 'joined_on' => '2026-12-01', 'shift_id' => $this->day->id])->assertSessionHasErrors('shift_id');
@@ -127,18 +129,12 @@ test('one company cannot see or change another company\'s records', function () 
     expect(DB::table('hr_leaves')->value('status'))->toBe('pending');
 });
 
-test('without a company nothing is readable and nothing can be created', function () {
-    $this->actingAs(login('Nobody', 'HR'));
-
+test('nothing is readable or created without a login, and HR staff need no employee record', function () {
+    auth()->logout();
     expect(Employee::count())->toBe(0)->and(Shift::count())->toBe(0);
     expect(fn () => Department::create(['name' => 'X']))->toThrow(LogicException::class);
-    $this->get(route('admin.hr.employees.index'))->assertForbidden();
-});
 
-test('the owner can switch company', function () {
-    by($this, $this->owner)->get(route('admin.hr.employees.index'))->assertSee('Asha');
-    $this->post(route('admin.hr.companies.switch', $this->other))->assertRedirect();
-    $this->get(route('admin.hr.employees.index'))->assertSee('Outsider')->assertDontSee('Asha');
+    $this->actingAs(login('Nobody', 'HR'))->get(route('admin.hr.employees.index'))->assertOk()->assertSee('Asha');
 });
 
 test('check in and check out record lateness and hours, once a day', function () {
